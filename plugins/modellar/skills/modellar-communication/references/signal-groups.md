@@ -83,6 +83,9 @@ record data element on the ECU diagram (task `map-port-to-pdu.md`).
   package; `create_signal_group` refuses a taken name, a signal that is not the
   PDU's, and a signal given twice.
 - **The batch is the PDU's**: refused when it belongs to another user.
+- **`stage_element` and `update_staged_element` refuse a signal group**, imported
+  or made here: create it with `create_signal_group`, change its signals in the
+  app (visual route, step 3).
 - Name a group after the record data element it will carry (`SG_<data
   element>`, or the data element's own name): the connect dialog then picks that
   data element by itself.
