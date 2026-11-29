@@ -1,6 +1,6 @@
 ---
 name: modellar-communication
-description: Work with bus communication in the ModellAR Designer web app - PDUs (I-PDUs, BusDatagram), their signals (BusData), frames, systems (SystemType, "CanSystem"), ECUs placed in a system (ECU prototypes), and which ECU transmits (sends, Tx) or receives (Rx) a PDU, all in the System Description editor. Use when the user, on a ModellAR Designer page (URL contains /designer/), asks to find, list, read, create, add, change or report PDUs or signals, set or change a PDU's timing (period, cycle time, cyclic or event transmission, timing, repetitions, minimum delay), set or add a transmitter or receiver, make an ECU send or receive a PDU, place an ECU in a system, or asks why an ECU can't be picked for a PDU; or asks to map, link or connect a component port, the ECU composition's own port, a data element or a signal to a PDU (a signal mapping, the Mapping lines on an ECU diagram).
+description: Work with bus communication in the ModellAR Designer web app - PDUs (I-PDUs, BusDatagram), their signals (BusData), frames, systems (SystemType, "CanSystem"), ECUs placed in a system (ECU prototypes), and which ECU transmits (sends, Tx) or receives (Rx) a PDU, all in the System Description editor. Use when the user, on a ModellAR Designer page (URL contains /designer/), asks to find, list, read, create, add, change or report PDUs or signals, set or change a PDU's timing (period, cycle time, cyclic or event transmission, timing, repetitions, minimum delay), set or add a transmitter or receiver, make an ECU send or receive a PDU, place an ECU in a system, or asks why an ECU can't be picked for a PDU; or asks to map, link or connect a component port, the ECU composition's own port, a data element or a signal to a PDU (a signal mapping, the Mapping lines on an ECU diagram); or asks to list, create or change a PDU's signal groups (I-SIGNAL-GROUP), or connect a record data element to a signal group.
 ---
 
 # ModellAR: PDUs, signals, systems and ECUs
@@ -11,7 +11,7 @@ ECUs send and receive them.
 
 **The Modellar MCP connector comes first**: it has tools made for this family
 (`list_pdus`, `get_pdu`, `list_systems`, `list_ecus`, `create_pdu`, `add_signal`,
-`place_ecu_in_system`, `assign_pdu_to_ecu`, `map_port_to_pdu`). Use the screen (each task's **visual
+`place_ecu_in_system`, `assign_pdu_to_ecu`, `map_port_to_pdu`, `create_signal_group`). Use the screen (each task's **visual
 route**) when the user asks for it ("show me", "do it in the UI"). To open a page,
 use skill `modellar-navigation`.
 
@@ -30,6 +30,9 @@ use skill `modellar-navigation`.
 - A **signal mapping** links a PDU's signal to a data element of a component's
   port, on an ECU that sends or receives the PDU. It is stored as a ComSpec and
   drawn as a "Mapping" line on the ECU diagram.
+- A **signal group** is a named set of a PDU's signals (`ISignalGroup`). A port's
+  **record** data element can be mapped to it as one, each record field paired
+  with a signal of the group.
 - **Units**: a PDU's length is in **bytes**; a signal's start bit and bit length
   are in **bits**. A PDU's **timing** (period, offset, repetition period, minimum
   delay) is in **milliseconds** in the dialogs and in `create_pdu`, `get_pdu` and
@@ -73,11 +76,14 @@ Read the task file before you start.
 | make an ECU transmit or receive a PDU                            | `references/send-or-receive-a-pdu.md` |
 | place an ECU in a system (an ECU can't be picked for a PDU)      | `references/place-ecu-in-system.md` |
 | map a port's data element to a PDU signal (signal mapping): a component's port, or the ECU composition's own port | `references/map-port-to-pdu.md` |
+| list, create or change a PDU's signal groups                    | `references/signal-groups.md`       |
+| connect a record data element to a signal group                  | `references/map-port-to-pdu.md` (A signal group) |
 | give an ECU type a port; list an ECU type's ports or a system's ECUs and connections | `references/send-or-receive-a-pdu.md`, `references/place-ecu-in-system.md`, `references/system-connections.md` |
 
 **Not possible yet**: renaming a PDU safely (see task
 `create-pdu-and-signals.md`, Traps); changing or deleting a signal mapping (see
-task `map-port-to-pdu.md`, Traps); and deleting a PDU or signal. Say so; for a
+task `map-port-to-pdu.md`, Traps); deleting a PDU, signal or signal group; and changing an imported signal
+group. Say so; for a
 delete, the app's **Delete** button only shows what it would affect.
 
 ## The usual chain

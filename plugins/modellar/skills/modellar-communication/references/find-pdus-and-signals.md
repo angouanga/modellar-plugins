@@ -34,6 +34,9 @@ PDUs of an ECU or a system; list the systems and where each ECU is placed.
    - `timingSource`: `stored` (set on the PDU; a `null` timing means it was
      cleared), `imported` (read from the imported ARXML, the PDU has none of its
      own yet) or `none`.
+   - `signalGroups`: its signal groups, each with `id`, `shortName`, `origin`
+     (`imported` or `designer`, made in the app) and its member `signals` (task
+     `signal-groups.md`).
    - Every system comes with its `sourceFile`: name it with the system.
    `list_pdus` rows carry the same `timing` and `timingSource`.
 3. **The PDUs of an ECU**: `list_ecus({ modelId, search: "<ECU name>" })` for its id,

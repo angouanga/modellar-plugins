@@ -12,6 +12,11 @@ the port and the PDU on the ECU frame. Two kinds of port can be mapped:
   components feed the port later through delegation connectors drawn on the
   composition diagram (skill `modellar-connectors`, `add-connector.md`).
 
+Instead of one signal, a port whose data element is a **record** can be connected
+to a **signal group** of the PDU: each record field is paired with one signal of
+the group (section "A signal group" below; making groups: task
+`signal-groups.md`).
+
 Saving creates a signal-mapping ComSpec and, when needed, the access point (a
 only) and the system's root composition `<composition>_Root`.
 
@@ -113,6 +118,25 @@ only) and the system's root composition `<composition>_Root`.
     what was "Already staged before the failure (don't stage these again)": the
     same call again reuses that access point; don't create one by hand.
 
+### A signal group (record data element)
+
+Same steps, with these changes:
+
+- Step 2: keep `get_pdu`'s `signalGroups` instead of a signal: the group's `id`
+  (`iSignalGroupId`) and its `signals`. No group yet: task `signal-groups.md`.
+- Step 5: the data element is a record whose fields match the group's signals.
+  The group's name (without an `SG_` prefix) usually names it.
+- Step 7: the ComSpec names show whether the group is already connected to this
+  port (refused) and, for a sent PDU, whether any of its signals already has a
+  source (refused).
+- Step 8: list the pairs, record field → signal. By default the fields are
+  matched by name: a signal's name before its first `_XIX_`, case-insensitive.
+  When the names differ, ask the user for the pairs.
+- Step 9: `iSignalGroupId` instead of `busDataId` (never both), and optionally
+  `recordElementMappings: [{ busDataId, recordElementName }, …]`: every signal of
+  the group once, each field once. Left out, the fields are matched by name and
+  the call is refused when a signal is left without a field.
+
 **Then show it** on the ECU diagram (skill `modellar-navigation`):
 `list_diagrams({ modelId, stagedElementId: "<ECU id>" })` → `/designer/{modelId}/diagram/ecu/{diagramId}`.
 The tool doesn't draw the line. On a diagram already open, **Reload Diagram**
@@ -151,9 +175,23 @@ connection**, then **Save Diagram**.
    <name> for it." means the root composition will be created. For the ECU
    composition's own port, the dialog has no **Access point** or **Runnable for a
    new access point** field (skip step 8).
-6. **Bus signal** (**Select a signal**, search **Search signals...**); each row
+6. **Connect to**: **Signal** (the default) or **Signal group**. For a signal
+   group, skip to step 6b.
+   **Bus signal** (**Select a signal**, search **Search signals...**); each row
    shows "bit <start>, <length> bits", or "no position". The signal decides the
    data element: the one of the same name, else the interface's only one.
+   6b. **Bus signal group** (**Select a signal group**, search **Search signal
+   groups...**); each row shows "<n> signals: <names>". A greyed-out row gives
+   the reason it can't be connected (Traps). No group: "PDU <PDU> has no signal
+   groups. Create one in the System Description editor (expand the PDU, Signal
+   groups, New signal group)." (task `signal-groups.md`). The group decides the
+   data element as a signal does (its name, also without `SG_`). Then
+   **Record fields of <data element>**: one row per signal of the group,
+   `<signal> → <field>`, the field matched by name and changeable (**Select a
+   field**; a field already paired is greyed out, "already paired with another
+   signal"). When the type's fields aren't known ("The fields of <type> are not
+   known here: type the field name for each signal …"), a text box per signal,
+   pre-filled with the signal's name: type the real field names.
 7. **Data element** (**Select a data element**, search **Search data
    elements...**) appears only when the chosen signal has no data element of its
    name and the interface has several: pick the one the signal carries.
@@ -177,7 +215,8 @@ connection**, then **Save Diagram**.
    signal", "Choose an access point", "Choose the runnable to create the access
    point in", "The ECU already sends this signal from a mapped port; a sent signal
    has one source", "This signal is already mapped to this data element".
-10. Success: toast **SWC connected to bus signal**, its description naming what else
+10. Success: toast **SWC connected to bus signal** (for a group: **SWC connected
+    to bus signal group**), its description naming what else
     was made ("root composition created, access point created."). The line is
     drawn and saved by itself. Failure: toast **SWC not connected** with the reason,
     and "Already staged: …" when part of it was saved.
@@ -192,6 +231,21 @@ created. Say where to see it: the ECU diagram's line, or the ECU frame's tab
 from the components that feed it (skill `modellar-connectors`, `add-connector.md`).
 
 ## Traps
+
+- **Signal group refusals** (the group is greyed out in the dialog, or the call
+  is refused): "Signal group <group> is already connected to this port.";
+  "Signals of group <group> already have a source (<signals>): the ECU sends them
+  from another mapped port, and a sent signal has one source."; for the pairs:
+  "Every signal of the group needs a record field: <signals>.", "Record field
+  <field> is used twice.", "<field> is not a record field of the data element's
+  type."; and "The type of data element <data element> is not in the model, so
+  its record fields cannot be referred to. Choose a data element whose type is
+  staged."
+- **A record type imported before this feature has no known fields**: the dialog
+  shows text boxes instead of a field list, and a wrong name is only caught at
+  export. Get the names from the user, or have the type's ARXML file imported
+  again to list them.
+- **A connected group's signals can't be changed** (task `signal-groups.md`).
 
 - **A mapping can't be changed, and can't be deleted yet.** The **Edit** button is
   gone from the mapping cards and the line's properties. The ComSpec form opens a
@@ -240,5 +294,5 @@ from the components that feed it (skill `modellar-connectors`, `add-connector.md
   runnable's or the system's): "<element>'s staging batch belongs to another user,
   so nothing can be added to it." Every batch is checked before anything is saved.
 - **"PDU <PDU> has no signals yet."**: add one first (`create-pdu-and-signals.md`).
-- `stage_element` refuses a ComSpec that carries `signalMapping`: always use
+- `stage_element` refuses a ComSpec that carries `signalMapping` or `signalGroupMapping`: always use
   `map_port_to_pdu`.
