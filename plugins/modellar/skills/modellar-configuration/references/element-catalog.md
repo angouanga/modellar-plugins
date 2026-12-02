@@ -63,9 +63,7 @@ Every required enum value must use the spelling shown here (the schema's).
 `NvDataInterface`, `ParameterInterface`, `TriggerInterface`.
 
 - **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
-- **Fields:** **`packagePath`**. `ParameterInterface` and `TriggerInterface` take
-  **no** `description` yet. The form still shows **Description** for them, but the
-  text is dropped: tell the user if they type one.
+- **Fields:** **`packagePath`**, optional `description` (all six kinds).
 - **Stored as:** `parentId` → `packagePath`.
 - **Menu:** **Interfaces**. **Button:** **New Interface**. **Dialog:** **Create New
   Interface**. **Submit:** **Create Interface**.
