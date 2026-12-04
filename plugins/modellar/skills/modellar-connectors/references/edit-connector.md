@@ -4,6 +4,10 @@ Rename a connector, or move one of its ends to another component or port. Its ki
 (assembly or delegation) can't change: to change the kind, a new connector is
 needed (task `add-connector.md`).
 
+Several connectors (or connectors and other elements) at once: skill
+`modellar-configuration`, task `edit-several-elements.md`: one `update_elements`
+call.
+
 ## 1. Where am I?
 
 URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.
@@ -31,6 +35,9 @@ URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.
    update says which (or the search result already lists them in
    `updateIssues`): `parentQname` and `sourceFile` are the composition's
    `qualifiedName` and `sourceFile`.
+   A new **name** is not sent here: `update_staged_element` refuses it. Rename
+   with `rename_staged_element` (skill `modellar-configuration`,
+   `edit-element.md`, step 3.6).
 3. A line already drawn for it keeps its old ends until the diagram is refreshed
    (skill `modellar-diagrams`, `refresh-diagram.md`).
 

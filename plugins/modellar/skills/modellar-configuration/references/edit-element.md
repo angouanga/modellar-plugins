@@ -4,6 +4,9 @@ Rename an element or change its fields: a data type's category, an interface's
 description, a runnable's minimum start interval, an RTE event's period, and so on.
 Open `element-catalog.md` at the type's row first.
 
+Changing **two or more** elements? Use `edit-several-elements.md`: one
+`update_elements` call, all or nothing.
+
 ## 1. Where am I?
 
 URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it. On an edit
@@ -38,6 +41,8 @@ being edited.
    3. Change only the fields the user asked for. Send references (`…Ref` fields)
       back exactly as stored, with or without a leading `/`.
    4. Leave out `elementType`.
+   5. Keep the stored `shortName`: `update_staged_element` refuses a new name
+      (see step 6).
 3. **Update.** `update_staged_element` with `stagedElementId` = the `id`,
    `elementType`, the `elementData` from step 2, and `expectedUpdatedAt` = the
    `updatedAt` from section 2.
@@ -46,6 +51,11 @@ being edited.
    change touched the same field, and update.
 5. **Validation issues** (`"Validation failed - nothing was updated."`): fix exactly
    those fields and call again.
+6. **A new name**: `rename_staged_element({ stagedElementId, newShortName })`, first
+   without `confirm`: it returns what the rename changes, by file. Show the user
+   that list, then call again with `confirm: true`. The element's path, its
+   children and every element referring to it follow. Several renames at once:
+   `edit-several-elements.md`.
 
 A changed element that is already drawn on an open diagram updates by itself within
 about 10 seconds.
@@ -84,8 +94,9 @@ The element's qualified name, and each field old → new.
 
 ## Traps
 
-- **Renaming doesn't change the qualified name.** The stored path keeps the old
-  name, and so do its children's paths. Tell the user if they rely on the path.
+- **Rename through the MCP route.** `rename_staged_element` moves the path, the
+  children and every reference. Check after a rename done in the form that the
+  `qualifiedName` changed too.
 - **Changing a kind or a reference can break what uses it**: an interface's type
   for its ports and connectors, a data type for its data elements, a direction for
   connectors. The app doesn't check. Say what uses it (search for elements that

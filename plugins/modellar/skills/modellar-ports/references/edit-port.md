@@ -3,6 +3,10 @@
 Change an existing port: its name, direction, port interface or description. The
 change applies to the SWC type, so every component of that type sees it.
 
+Several ports (or ports and other elements) at once: skill
+`modellar-configuration`, task `edit-several-elements.md`: one `update_elements`
+call.
+
 ## 1. Where am I?
 
 URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.
@@ -26,7 +30,9 @@ URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.
    owning SWC's `qualifiedName` / `id`).
 
    In that elementData, change only the fields asked for:
-   - name: `shortName`;
+   - name: not here. `update_staged_element` refuses a new `shortName`: rename
+     with `rename_staged_element` (skill `modellar-configuration`,
+     `edit-element.md`, step 3.6). Its connectors don't follow (see Traps);
    - direction: `direction` (`Provider`, `Receiver`, `ProviderReceiver`);
    - interface: `interfaceRef`, `interfaceId` and `interfaceRefDest` together (see
      `add-port.md`, step 3.3, for the tag);
@@ -60,8 +66,11 @@ The port, what changed (old → new), and on which SWC.
   joins a provider to a receiver of the same interface. If the port has
   connections (count badges **Assemblies** / **Delegations** on its card above 0),
   tell the user before you change it; the app does not check.
-- **Renaming** changes the port's path. Mention its connections, if any, so the
-  user can check them afterwards.
+- **Renaming** changes the port's path; `rename_staged_element` updates what
+  refers to it. Show the user its impact list first. **Connectors** link to ports
+  by path only and keep the old path: update their port refs afterwards (task
+  `edit-connector.md`), or rename and update them in one `update_elements` call
+  (`edit-several-elements.md`).
 - Edit the port on the **type**'s diagram. A component box's Ports tab is view only:
   no **Edit** button there.
 - Delete: the button **Delete port <name>** exists, but deleting isn't available
