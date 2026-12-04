@@ -63,12 +63,15 @@ call.
 - There is **no impact preview** in a bulk call. Rename this way only names the
   user asked for. To show the user first what a rename reaches (by file), use
   `rename_staged_element` without `confirm`, one element at a time.
-- **Rename first, then update what refers to it.** An item whose data still names
-  an element that the same call renames is refused
-  (`"<id>: elementData … which this call renames"`). Rename in one call, read the
-  referring elements again (their data now has the new path), and update them in a
-  second call. A **child** of a renamed element (a runnable of a renamed behavior)
-  may be in the same call.
+- **A rename and the elements that refer to it can share a call.** An item that
+  refers to an element the call renames (an RTE event naming a renamed runnable)
+  may send the old path, as you read it, or the new one: either way it ends on the
+  new path. So may a **child** of a renamed element.
+- Two renamed elements whose data each name the other by the **old** path can't
+  go in one call (it is refused, nothing updated): send one rename, then the other.
+- **Connectors don't follow a port rename** (they link to ports by path only).
+  After renaming a port, update its connectors' port refs too: in the same call,
+  with the port's **new** path.
 - **Don't rename a PDU** this way: a PDU's system, frame and ECU ports find it by
   its old name (skill `modellar-communication`, `create-pdu-and-signals.md`).
 
