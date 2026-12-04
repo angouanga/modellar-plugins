@@ -48,5 +48,9 @@ Each task does one thing, so a request can need several, one after the other:
 | show a component that is already in the composition | (`modellar-diagrams`) `show-component-on-diagram.md` only                                                       |
 | see on the open diagram what was added elsewhere    | (`modellar-diagrams`) `refresh-diagram.md` only                                                                 |
 
+Several new elements in one batch (a type with its behavior and runnables, several
+components in one composition) are one `stage_elements` call: skill
+`modellar-configuration`, task `create-several-elements.md`.
+
 Do only what was asked. "Add X to Zuko" doesn't mean "show it": offer it at the end
 instead.

@@ -62,5 +62,9 @@ Showing or hiding **all** connections: skill `modellar-diagrams`, task
 | connect a port that doesn't exist yet                 | (`modellar-ports`) `add-port.md` → `add-connector.md`                          |
 | connect a component that isn't in the composition yet | (`modellar-components`) `add-component-to-composition.md` → `add-connector.md` |
 
+New ports and their connectors, or several connectors, in one batch are one
+`stage_elements` call: skill `modellar-configuration`, task
+`create-several-elements.md`.
+
 Do only what was asked. A connector created through the panel or MCP is not drawn
 yet: offer to show it at the end.

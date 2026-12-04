@@ -36,6 +36,7 @@ Read the task file before you start, and the catalog row of the element type.
 | The user wants to …                                          | Read                            |
 | ------------------------------------------------------------ | ------------------------------- |
 | create an element (any type below)                           | `references/create-element.md`  |
+| create several related elements at once (one call)          | `references/create-several-elements.md` |
 | rename or change an element                                  | `references/edit-element.md`    |
 | find, list, count or filter elements; see a table            | `references/find-in-tables.md`  |
 | know an element type's parent, fields, form, route and traps | `references/element-catalog.md` |
@@ -61,6 +62,8 @@ anything on a diagram → skill `modellar-diagrams`.
 | give an SWC a runnable that runs every 10 ms          | create `Behavior` (if none) → `Runnable` → `RteEvent` (TimingEvent, period 0.01)    |
 | add a port that uses a new interface                  | create the interface here → (`modellar-ports`) `add-port.md`                        |
 
-Each step is one `create-element.md` run, with one confirmation for the whole chain
-if the user gave all the values up front. Do only what was asked; offer the next
-step at the end.
+A chain whose new elements go into one batch is **one `create-several-elements.md`
+run**: one confirmation and one `stage_elements` call, all or nothing, with
+`"$ref:<ref>"` for a parent created in the same call. Use `create-element.md` once
+per element only for a single element, or for a step that needs a value from the
+user after the previous one. Do only what was asked; offer the next step at the end.

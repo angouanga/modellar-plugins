@@ -5,6 +5,10 @@ a composition. This creates the component **in the model only**. It is hidden on
 the composition's diagram until it is shown there (skill `modellar-diagrams`, task
 `show-component-on-diagram.md`).
 
+**Creating more than one** element in the same request (several components, or a new type and its component)? Use skill
+`modellar-configuration`, task `create-several-elements.md`: one `stage_elements`
+call stages them all, or none.
+
 **Already in the composition, just not drawn?** Then there is nothing to add:
 don't use this task. Go straight to skill `modellar-diagrams`, task
 `show-component-on-diagram.md`. A composition often holds components that its

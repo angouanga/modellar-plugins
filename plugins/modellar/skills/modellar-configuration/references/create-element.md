@@ -2,7 +2,8 @@
 
 Create one element of any type listed in `element-catalog.md`: a data type, an
 interface, an operation, a mode declaration, a runnable, and so on. One run creates
-one element. For a chain (an interface and its operations), repeat it per element.
+one element. **Creating more than one** (an interface and its operations, a behavior
+and its runnables)? Use `create-several-elements.md`: one call, all or nothing.
 
 Open `element-catalog.md` at the element type's row before you start. It gives the
 type's parent, its fields, and which route works today.
