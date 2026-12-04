@@ -10,6 +10,10 @@ Wire two ports inside a composition:
 This creates the connector **in the model only**. It is not drawn on the diagram
 yet: task `show-or-hide-connections.md` does that.
 
+**Several connectors** in one composition, or new ports with their connectors? Use
+skill `modellar-configuration`, task `create-several-elements.md`: one
+`stage_elements` call stages them all, or none.
+
 ## 1. Where am I?
 
 URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.

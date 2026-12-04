@@ -66,5 +66,8 @@ Showing or hiding **all** ports of a box: skill `modellar-diagrams`, task
 | add a port **and see it** | `add-port.md` → `show-hide-or-move-ports.md`               |
 | add a port and connect it | `add-port.md` → (`modellar-connectors`) `add-connector.md` |
 
+Several ports, or ports with their ComSpecs, in one batch are one `stage_elements`
+call: skill `modellar-configuration`, task `create-several-elements.md`.
+
 Do only what was asked. "Add a port" doesn't mean "show it": a new port is hidden
 on every diagram. Offer to show it at the end.

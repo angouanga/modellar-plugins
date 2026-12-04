@@ -4,6 +4,10 @@ Create a new SWC type: atomic (Application, Service, Sensor Actuator, …) or a
 composition. The Modellar MCP connector looks up what is needed and creates it.
 The UI does it when the user asks, or when the MCP route isn't available.
 
+**Creating more than one** element in the same request (the type with its behavior and runnables, or several types)? Use skill
+`modellar-configuration`, task `create-several-elements.md`: one `stage_elements`
+call stages them all, or none.
+
 ## 1. Where am I?
 
 Read the current URL: `https://<host>/designer/{modelId}/...`.

@@ -4,6 +4,10 @@ Create a port (a port prototype) on an SWC type, atomic or composition. This
 creates the port **in the model only**: it is hidden on every diagram until it is
 shown (task `show-hide-or-move-ports.md`).
 
+**Creating more than one** element in the same request (several ports, or a port with its ComSpecs)? Use skill
+`modellar-configuration`, task `create-several-elements.md`: one `stage_elements`
+call stages them all, or none.
+
 The user names:
 
 - **the SWC** that gets the port (e.g. "SpeedSensor", or the composition "Zuko");
