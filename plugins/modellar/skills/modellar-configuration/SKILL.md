@@ -38,6 +38,7 @@ Read the task file before you start, and the catalog row of the element type.
 | create an element (any type below)                           | `references/create-element.md`  |
 | create several related elements at once (one call)          | `references/create-several-elements.md` |
 | rename or change an element                                  | `references/edit-element.md`    |
+| rename or change several elements at once (one call)         | `references/edit-several-elements.md` |
 | find, list, count or filter elements; see a table            | `references/find-in-tables.md`  |
 | know an element type's parent, fields, form, route and traps | `references/element-catalog.md` |
 
@@ -66,4 +67,6 @@ A chain whose new elements go into one batch is **one `create-several-elements.m
 run**: one confirmation and one `stage_elements` call, all or nothing, with
 `"$ref:<ref>"` for a parent created in the same call. Use `create-element.md` once
 per element only for a single element, or for a step that needs a value from the
-user after the previous one. Do only what was asked; offer the next step at the end.
+user after the previous one. Changes to two or more existing elements are likewise **one
+`edit-several-elements.md` run**: one `update_elements` call. Do only what was
+asked; offer the next step at the end.
