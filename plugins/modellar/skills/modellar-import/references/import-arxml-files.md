@@ -66,7 +66,8 @@ as `curl` calls.
    - some: click a folder to open it, click a file to select it, Ctrl+click for more.
      Ctrl+click on a folder selects all its ARXML files. **Filter ARXML files...**
      narrows the list.
-4. Click **Add(n)** between the two cards. The files move to the right card,
+4. Click **Add(n)** between the two cards (or drag a file to the right card; a
+   selected file brings the whole selection). The files move to the right card,
    **ARXML Files to Import**. Remove one with its **Remove <file name>** button.
 5. **The releases.** Read the lines under the settings in the right card. "1 file:
    00046 · …, **not selected**" means that file would not be imported: click
@@ -98,8 +99,6 @@ and promotes them.
 
 ## Traps
 
-- **Dragging files from the left card to the right one doesn't add them**, although
-  the page suggests it. Use **Add**.
 - **The releases chosen on the page are not saved.** Adding one changes only this
   import; the next visit starts with the model's own release again.
 - **After the start, an import takes no more files.** A forgotten file needs a new
