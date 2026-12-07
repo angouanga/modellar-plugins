@@ -43,6 +43,7 @@ plugins/modellar/
 | `modellar-ports`         | Add or edit a port; show, hide or move ports on a diagram                                                          |
 | `modellar-connectors`    | Add or edit assembly and delegation connectors; show or hide them                                                  |
 | `modellar-configuration` | Create, edit or find data types, interfaces, operations, modes, runnables, events and other configuration elements |
+| `modellar-import`        | Import ARXML files or folders into a model; check an import, explain failed files, start it again                  |
 | `modellar-navigation`    | Go to a diagram, element or page: Go to… (Ctrl+K), sidebar or address                                              |
 
 ## Releasing a change
