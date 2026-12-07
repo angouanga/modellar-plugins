@@ -106,8 +106,10 @@ and promotes them.
   import.
 - **Importing a file again makes a second copy** of its elements, in a new batch.
   Ask first if the model already has them.
-- **A file attached to the chat is in Claude's sandbox,** not on the user's machine.
-  The upload command may have no network access there. If it fails, use the page.
+- **A file attached to the chat is in Claude's cloud workspace,** which usually can't
+  reach ModellAR. The user's own copy of the file is what gets imported: use the page.
+- **An import created but never uploaded** stays as an empty batch under **Unfinished
+  Imports**. Tell the user; they can delete it there.
 - **Uploads count toward the user's upload limit** (30 days), imported or not. One
   file can be at most 200 MB.
 - **The upload token lasts one hour.** If it expired before all files were uploaded,

@@ -18,6 +18,11 @@ the machine that has them:
 | drive the user's browser (Claude in Chrome)                                                 | the **visual route**: the page **ARXML Management**                                                    |
 | neither                                                                                     | give the user the link to the import page with the settings filled in                                  |
 
+**A cloud workspace is not the user's machine.** The shell of claude.ai and of Claude
+in Chrome runs in Anthropic's cloud, which usually blocks ModellAR, also for a file
+attached to the chat. Don't call `create_arxml_import` there: the upload fails and
+leaves an empty batch. Go straight to the page.
+
 If the user asks to see it done, use the visual route. `get_arxml_import` works
 everywhere the connector does, so use it to check the result of either way.
 
