@@ -40,19 +40,18 @@ Every required enum value must use the spelling shown here (the schema's).
   `ApplicationArray`, `ApplicationRecord`, `Implementation`, `ApplicationUnion`,
   `ApplicationReference`, `ApplicationComposite`; `SwBaseType` for a base type),
   **`category`** (`Value`, `Array`, `Structure`, `FixedLength`, `Primitive`,
-  `TypeReference`, `DataReference`), `implementationType` (e.g. `uint8`),
-  `calibrationAccess` (e.g. `ReadOnly`).
+  `TypeReference`, `DataReference`), `nativeDeclaration` (base types only: the C
+  type, e.g. `unsigned char`), `calibrationAccess` (e.g. `READ-ONLY`).
 - **Stored as:** `parentId` → `packagePath`.
-- **Defaults:** no `implementationType` (an empty **Implementation Type**) is saved
-  as **`uint32`**, through the form and through MCP alike. The form's placeholder
-  says "e.g., uint8". Ask for the implementation type, or tell the user `uint32`
-  will be stored.
+- **Not a field any more:** `implementationType`. It is ignored when sent; the
+  stored value is the kind of type (`SW`, `IMPLEMENTATION`, `APPLICATION`), derived
+  from `type`. Nothing is filled in for you: an empty Native Declaration stays empty.
 - **Menu:** **Types** → **Data Types** (base types: **Types** → **Base Types**).
   **Button:** **New Data Type** (**New Base Type**). **Dialog:** **Create New Data
   Type**. **Submit:** **Create Data Type**.
 - **Form fields:** Staging Batch, Short Name, Type (default ApplicationPrimitive),
-  Category (default Value), Package Path, Source File, Implementation Type,
-  Calibration Access, Description.
+  Category (default Value), Package Path, Source File, Native Declaration (shown
+  only when Type is SwBaseType), Calibration Access, Description.
 - **Route today:** MCP and form.
 - **Traps:** **New Base Type** doesn't preset Type: set **SwBaseType** yourself, or
   it becomes an ordinary data type. Base types appear only on the Base Types page.
