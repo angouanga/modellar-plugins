@@ -41,8 +41,15 @@ Every required enum value must use the spelling shown here (the schema's).
   `ApplicationReference`, `ApplicationComposite`; `SwBaseType` for a base type),
   **`category`** (`Value`, `Array`, `Structure`, `FixedLength`, `Primitive`,
   `TypeReference`, `DataReference`), `nativeDeclaration` (base types only: the C
-  type, e.g. `unsigned char`), `calibrationAccess` (e.g. `READ-ONLY`).
-- **Stored as:** `parentId` → `packagePath`.
+  type, e.g. `unsigned char`), `calibrationAccess` (e.g. `READ-ONLY`),
+  `compuMethodRef`, `dataConstraintRef`, `unitRef` (the qualifiedName of a
+  CompuMethod, DataConstraint, Unit below; not for a base type). Left out of an
+  update, a reference stays; `null` removes it.
+- **Stored as:** `parentId` → `packagePath`. An imported type stores its ARXML
+  spellings (`APPLICATION-PRIMITIVE-DATA-TYPE`, `VALUE`); `search_elements`' update
+  shape already gives them as `ApplicationPrimitive`, `Value`. A category with no
+  enum name (`BOOLEAN`, `STRING` …) comes back in `updateIssues`: such a type can't
+  be updated yet. Saving changes the stored category's spelling to the enum one.
 - **Not a field any more:** `implementationType`. It is ignored when sent; the
   stored value is the kind of type (`SW`, `IMPLEMENTATION`, `APPLICATION`), derived
   from `type`. Nothing is filled in for you: an empty Native Declaration stays empty.
@@ -51,10 +58,84 @@ Every required enum value must use the spelling shown here (the schema's).
   Type**. **Submit:** **Create Data Type**.
 - **Form fields:** Staging Batch, Short Name, Type (default ApplicationPrimitive),
   Category (default Value), Package Path, Source File, Native Declaration (shown
-  only when Type is SwBaseType), Calibration Access, Description.
+  only when Type is SwBaseType), Calibration Access, Compu Method, Data
+  Constraint, Unit (searchable pickers, each with a **×** to clear it),
+  Description.
 - **Route today:** MCP and form.
 - **Traps:** **New Base Type** doesn't preset Type: set **SwBaseType** yourself, or
   it becomes an ordinary data type. Base types appear only on the Base Types page.
+
+## CompuMethod
+
+How a type's internal (raw) value converts to its physical value.
+
+- **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
+- **Fields:** **`packagePath`**, `category` (`IDENTICAL`, `LINEAR`,
+  `SCALE_LINEAR`, `TEXTTABLE`, `SCALE_LINEAR_AND_TEXTTABLE`,
+  `SCALE_RATIONAL_AND_TEXTTABLE`, `BITFIELD_TEXTTABLE`, `RAT_FUNC`,
+  `SCALE_RAT_FUNC`, `TAB_NOINTP`; `null` = none), `unitRef`, `displayFormat`
+  (e.g. `%6.2f`), `internalToPhys` (`{ scales: [...], defaultValue }`),
+  `physToInternal` (the reverse, same shape). Call `describe_element_type` for a
+  scale's exact fields.
+- **Scales:** each covers raw values from its lower to its upper limit
+  (`CLOSED`, `OPEN` or `INFINITE`). A formula scale has coefficients, **lowest
+  power first**: physical = (n0 + n1·x) / d0, so 0.01 × raw is numerator
+  `[0, 0.01]`, denominator `[1]`. A text-table entry has lower = upper limit and a
+  text constant (`constValue`). `defaultValue` is what any raw value outside the
+  scales shows.
+- **Stored as:** the package comes from `parentId`; the update shape gives it as
+  `packagePath`.
+- **Menu:** **Types** → **Compu Methods**. **Button:** **New Compu Method**.
+  **Dialog:** **Create New Compu Method**. **Submit:** **Create Compu Method**
+  (edit: **Update Compu Method**).
+- **Form fields:** Staging Batch, Short Name, Package Path, Source File, Category
+  (with **(none)**), Display Format, Unit, Description, **Internal to Physical
+  Scales** (**Add scale**; per scale Lower Limit, Upper Limit, Short Label, and
+  Constant or Coefficients: Numerator, Denominator), Default Value.
+- **Defaults:** a new form starts with Category IDENTICAL. Choosing LINEAR makes a
+  new scale start as Coefficients.
+- **Route today:** MCP and form.
+- **Traps:** a method with scales but no category shows an orange note: AUTOSAR
+  allows it, but the RTE generates nothing for those scales, and validation warns.
+  Suggest the category the scales fit (text entries only: TEXTTABLE). The reverse
+  conversion shows as **Physical to Internal (read-only)**: the form keeps it as
+  stored; change it through MCP only. A stored category outside the list opens as
+  **(none)** with a warning; the first save is refused, a second one clears it.
+
+## Unit
+
+- **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
+- **Fields:** **`packagePath`**, `displayName` (e.g. `km/h`), `factorSiToUnit`,
+  `offsetSiToUnit`, `physicalDimensionRef` (a path; physical dimensions aren't
+  imported).
+- **Factor direction:** unit value = SI value × factor + offset. km/h from m/s is
+  factor **3.6** (not 0.2778); °C from kelvin is factor 1, offset −273.15.
+- **Stored as:** as CompuMethod.
+- **Menu:** **Types** → **Units**. **Button:** **New Unit**. **Dialog:** **Create
+  New Unit**. **Submit:** **Create Unit** (edit: **Update Unit**).
+- **Form fields:** Staging Batch, Short Name, Package Path, Source File, Display
+  Name, Factor SI to Unit, Offset SI to Unit, Physical Dimension, Description.
+- **Route today:** MCP and form.
+- **Traps:** two packages may hold units with the same short name: tell them apart
+  by the qualified name (the table's row menus are named with it).
+
+## DataConstraint
+
+Value limits of a data type.
+
+- **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
+- **Fields:** **`packagePath`**, `rules`: each rule is `phys` (physical limits,
+  may name a `unitRef`) or `internal` (raw limits), with lower and upper limits
+  and an optional constraint level. `describe_element_type` gives the shape.
+- **Stored as:** as CompuMethod.
+- **Menu:** **Types** → **Data Constraints**. **Button:** **New Data
+  Constraint**. **Dialog:** **Create New Data Constraint**. **Submit:** **Create
+  Data Constraint** (edit: **Update Data Constraint**).
+- **Form fields:** Staging Batch, Short Name, Package Path, Source File,
+  Description, rules (**Add rule**; per rule Kind **Physical** or **Internal**,
+  Constraint Level, Lower Limit, Upper Limit, and Unit for a physical rule).
+- **Defaults:** a new rule starts as Physical.
+- **Route today:** MCP and form.
 
 ## Port interfaces
 

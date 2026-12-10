@@ -138,8 +138,9 @@ Never open a form on an address that holds the model's slug (see skill
    press Escape after a pick**: in a dialog it closes the whole dialog and loses
    what you filled in.
 4. **Short Name**, then the other fields of the catalog row, by their labels. Then
-   check that **Short Name** still holds what you typed: in one test, typing landed
-   elsewhere around the batch pick.
+   check that **Short Name** still holds what you typed. If the batch dropdown is
+   still open, it covers **Short Name** and takes the typing: pick the entry (or
+   click the batch button again) to close it first.
 5. **Source File** (required, red \*, on top-level types such as Interface, Data
    Type, Mode Declaration Group, SW Component Type, ECU Type, System): the value
    from step 2.6. Child forms mostly fill it from the parent; the catalog's
@@ -178,5 +179,7 @@ The element's type and qualified name, its parent, the batch, and where to see i
 - A leading slash in **Package Path** produces `//Pkg/Name`. Strip it.
 - Operations have **no arguments** yet: neither the form nor the connector can add
   them. Say so if the user asks for arguments.
-- Delete isn't available (no tool; the menu item says "Delete not available yet" or
-  "Not supported yet"). Don't promise it.
+- Delete has no MCP tool; `get_deletion_impact` only shows what a delete would
+  break. In the website, a table row's **⋯** menu → **Delete** opens **Delete
+  <element>**, which lists the elements left with a broken reference; its
+  **Delete** button deletes after the user's go.

@@ -91,5 +91,5 @@ with the filter applied and say which filter is set.
   take a screenshot to read it.
 - Default order differs per table (newest first on some, by name on others). Sort
   explicitly when order matters.
-- A table row's **⋯** menu **Delete** does nothing useful yet ("Delete not
-  available yet" / "Not supported yet").
+- A table row's **⋯** menu has **Delete** (see `create-element.md`, Traps). Ask
+  for go before confirming it.
