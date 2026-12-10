@@ -90,8 +90,8 @@ frame.
 - Clicking the frame alone does not open the panel. You must click the "<" button.
 - The toolbar's **Filter Components** at the top of the canvas is not this list: it
   shows only boxes already on the canvas, so a never-placed component isn't in it.
-- The frame's ⋮ menu has no "add component" item, and its "Show Details" does
-  nothing. Use the panel.
+- The frame's ⋮ menu has no "add component" item. Its **Show Details** only opens
+  the composition's information dialog. Use the panel.
 - If the Components tab list is filtered (a **Filter** popover with search,
   status and visibility), the card may be hidden. Use **Clear filters**.
 - **Reload Diagram** doesn't bring a hidden component onto the canvas. Only its
