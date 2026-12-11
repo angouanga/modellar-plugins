@@ -1,6 +1,6 @@
 ---
 name: modellar-configuration
-description: Create, change and find AUTOSAR configuration elements in the ModellAR Designer web app - data types, compu methods (conversions, scales, text tables), units, data constraints (value limits), port interfaces (sender-receiver, client-server, mode switch, parameter, trigger, NV data), data elements and variable data prototypes, parameter data prototypes, operations, triggers, mode declaration groups, mode declarations, mode declaration group prototypes, SWC internal behaviors, runnables, RTE events, access points, ComSpecs, ECU types and systems. Use when the user, on a ModellAR Designer page (URL contains /designer/), asks to create, add, define, rename, edit, change, find, list, filter, inspect or look up any of these, to see an element's information (fields, references, children), to convert a raw value to a physical value or back with a compu method (Tools → Compu Method converter), or to open their create or edit form or their configuration table.
+description: Create, change and find AUTOSAR configuration elements in the ModellAR Designer web app - data types, compu methods (conversions, scales, text tables), units, data constraints (value limits), data type mapping sets (which implementation type an application type or mode group is implemented as), port interfaces (sender-receiver, client-server, mode switch, parameter, trigger, NV data), data elements and variable data prototypes, parameter data prototypes, operations, triggers, mode declaration groups, mode declarations, mode declaration group prototypes, SWC internal behaviors, runnables, RTE events, access points, ComSpecs, ECU types and systems. Use when the user, on a ModellAR Designer page (URL contains /designer/), asks to create, add, define, rename, edit, change, find, list, filter, inspect or look up any of these, to see an element's information (fields, references, children), to convert a raw value to a physical value or back with a compu method (Tools → Compu Method converter), to find unmapped application types or mode groups (Data Type Mappings), or to open their create or edit form or their configuration table.
 ---
 
 # ModellAR: configuration elements
@@ -43,8 +43,9 @@ Read the task file before you start, and the catalog row of the element type.
 | know an element type's parent, fields, form, route and traps | `references/element-catalog.md` |
 | see an element's information (fields, references, children)  | `references/see-element-information.md` |
 | convert a raw value to physical or back with a compu method  | `references/convert-compu-value.md` |
+| map application types or mode groups to implementation types; create, edit or link a data type mapping set | `references/map-data-types.md` |
 
-Covered types: data types, the six port interface kinds, variable data prototypes
+Covered types: data types, compu methods, units, data constraints, data type mapping sets, the six port interface kinds, variable data prototypes
 (data elements), parameter data prototypes, operations, triggers, mode declaration
 groups, mode declarations, mode declaration group prototypes, SWC internal
 behaviors, runnables, RTE events, access points, ComSpecs, ECU types, systems.

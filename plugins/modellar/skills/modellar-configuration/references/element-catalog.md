@@ -137,6 +137,28 @@ Value limits of a data type.
 - **Defaults:** a new rule starts as Physical.
 - **Route today:** MCP and form.
 
+## DataTypeMappingSet (data type mapping set)
+
+Which implementation type each application type (and each mode declaration group)
+is implemented as. Task: `map-data-types.md`.
+
+- **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
+- **Fields:** **`packagePath`**, `dataTypeMaps` (each `applicationDataTypeRef`,
+  `implementationDataTypeRef`), `modeRequestTypeMaps` (each `modeGroupRef`,
+  `implementationDataTypeRef`). A list sent in an update replaces the stored one.
+- **Stored as:** as CompuMethod.
+- **Menu:** **Types** → **Data Type Mapping Sets**. **Button:** **New Mapping
+  Set**. **Dialog:** **Create New Data Type Mapping Set** (edit: **Edit Data Type
+  Mapping Set**). **Submit:** **Create Mapping Set** (edit: **Update Mapping
+  Set**). Every map with its issues: **Types** → **Data Type Mappings**.
+- **Form fields:** Staging Batch, Short Name, Package Path, Source File, **Data
+  Type Maps** (**Add data type map**; Application Data Type, Implementation Data
+  Type), **Mode Request Type Maps** (**Add mode request type map**; Mode
+  Declaration Group, Implementation Data Type), Description.
+- **Route today:** MCP and form.
+- **Traps:** a set applies only where a behavior or a composition/parameter SWC
+  type lists it in `dataTypeMappingRefs`.
+
 ## Port interfaces
 
 `SenderReceiverInterface`, `ClientServerInterface`, `ModeSwitchInterface`,
@@ -267,6 +289,9 @@ behaviorId`.
 
 - **Parent:** an atomic SwComponent. **Qname:** `<parent>/<shortName>`.
 - **Fields:** **`componentQname / componentId`**.
+  `dataTypeMappingRefs`: the qualified names of the DataTypeMappingSets it uses
+  (the whole list in an update; an empty list unlinks all). Form section **Data
+  Type Mapping Sets**.
 - **Stored as:** `componentRef` → `componentQname`.
 - **Menu:** none: **Go to…** `SWC Internal Behaviors`. **Button:** **New Behavior**.
   **Dialog:** **Add Behavior**. **Submit:** **Create**. From the SWC's row: **Open
