@@ -121,3 +121,7 @@ whether a diagram was created.
 - The name must be unique in its package. Always do the check in section 2.
 - Root Composition is for the system's top-level composition only. Never pick it
   as a default.
+- A composition or parameter SWC type form has a **Data Type Mapping Sets** section
+  (`dataTypeMappingRefs`); an atomic type links its sets on its behavior. Leave it
+  empty unless the user names a set: skill `modellar-configuration`, task
+  `map-data-types.md`.
