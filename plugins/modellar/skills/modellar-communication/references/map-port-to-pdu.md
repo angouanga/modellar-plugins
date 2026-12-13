@@ -35,14 +35,17 @@ only) and the system's root composition `<composition>_Root`.
   carries one handle per PDU the ECU sends or receives; the composition frame
   inside it carries the composition's own ports, and the component boxes carry
   theirs.
-- Open with the dialog **Connect SWC to bus signal** ("Connect <component> (port
-  <port>) to a bus signal of <PDU>.", or "Connect the ECU composition
-  <composition> (port <port>) to a bus signal of <PDU>."): the user already
+- Open with the dialog **Map SWC port to ISignal** ("Connect <component> (port
+  <port>) to an ISignal of <PDU>.", or "Connect the ECU composition
+  <composition> (port <port>) to an ISignal of <PDU>."): the user already
   dragged; continue at visual route step 4.
 - The ECU frame's tab **Mapping** (skill `modellar-diagrams`, `properties-panel.md`)
-  lists the mappings already made, one card per PDU and port, named
-  `<PDU>_XIX_<component>_<port>`. A card's port badge reads **Context Port** for a
-  component's port and **Composition Port** for the ECU composition's own port.
+  lists the SignalMappings already made, one card per PDU and port, named
+  `<PDU>_XIX_<component>_<port>`. Its ECU end reads **IPduPort**; its port end
+  reads **Context Port** for a component's port and **Composition Port** for the
+  ECU composition's own port. Each mapping in it is named by its AUTOSAR class
+  (**SenderReceiverToSignalMapping** or **SenderReceiverToSignalGroupMapping**)
+  and shows its **SystemSignal** (or **SystemSignalGroup**) and **ISignal**.
 
 ## 2. MCP route (default)
 
@@ -157,7 +160,7 @@ connection**, then **Save Diagram**.
    `properties-panel.md`, tab **Ports**). A component box must be on the diagram.
 3. **Drag** from the port's handle onto the PDU's handle on the ECU frame, or the
    reverse. Handles have no name: they can only be hit by position.
-   - Dialog **Connect SWC to bus signal** opens: go on.
+   - Dialog **Map SWC port to ISignal** opens: go on.
    - Toast **No connection created** with a reason: nothing was made. Reasons:
      "Drag a component port onto a PDU of the ECU."; "Drag a port of this ECU's
      composition onto one of its PDUs." (a composition frame that isn't this
@@ -165,7 +168,7 @@ connection**, then **Save Diagram**.
      the ECU diagram, drag a component port onto a PDU of the ECU."; "The port
      behind the component handle was not found." / "The port behind the
      composition handle was not found."
-4. The dialog first shows "Loading the bus signals and the port's data
+4. The dialog first shows "Loading the ISignals and the port's data
    elements…". A red box instead means the connection can't be made; it gives
    the reason (Traps) and **Connect** stays disabled: tell the user and
    **Cancel**.
@@ -173,17 +176,17 @@ connection**, then **Save Diagram**.
    it)", **System**, and **Inner port** when the port leads into a composition. A
    blue note "System <system> has no root composition yet: saving also creates
    <name> for it." means the root composition will be created. For the ECU
-   composition's own port, the dialog has no **Access point** or **Runnable for a
+   composition's own port, the dialog has no **AccessPoint** or **Runnable for a
    new access point** field (skip step 8).
-6. **Connect to**: **Signal** (the default) or **Signal group**. For a signal
+6. **Connect to**: **ISignal** (the default) or **ISignalGroup**. For a signal
    group, skip to step 6b.
-   **Bus signal** (**Select a signal**, search **Search signals...**); each row
+   **ISignal** (**Select an ISignal**, search **Search ISignals...**); each row
    shows "bit <start>, <length> bits", or "no position". The signal decides the
    data element: the one of the same name, else the interface's only one.
-   6b. **Bus signal group** (**Select a signal group**, search **Search signal
-   groups...**); each row shows "<n> signals: <names>". A greyed-out row gives
-   the reason it can't be connected (Traps). No group: "PDU <PDU> has no signal
-   groups. Create one in the System Description editor (expand the PDU, Signal
+   6b. **ISignalGroup** (**Select an ISignalGroup**, search **Search
+   ISignalGroups...**); each row shows "<n> signals: <names>". A greyed-out row gives
+   the reason it can't be connected (Traps). No group: "PDU <PDU> has no
+   ISignalGroups. Create one in the System Description editor (expand the PDU, Signal
    groups, New signal group)." (task `signal-groups.md`). The group decides the
    data element as a signal does (its name, also without `SG_`). Then
    **Record fields of <data element>**: one row per signal of the group,
@@ -196,7 +199,7 @@ connection**, then **Save Diagram**.
    elements...**) appears only when the chosen signal has no data element of its
    name and the interface has several: pick the one the signal carries.
 8. A component's port only, then one of:
-   - **Access point** (**Select an access point**): the access points that write
+   - **AccessPoint** (**Select an access point**): the access points that write
      (sent PDU) or read (received PDU) the data element on that port. Filled in
      when there is one.
    - **Runnable for a new access point** (**Select a runnable**), when there is
@@ -211,12 +214,12 @@ connection**, then **Save Diagram**.
      PDU's cycle time, or empty. Filled, saving also creates a timing event
      `TE_<runnable>_<ms>ms`; the new runnable is then selected.
 9. Summarise and wait for go. Click **Connect** (it reads **Connecting…** while it
-   works). Red messages under a field stop it: "Choose a data element", "Choose a
-   signal", "Choose an access point", "Choose the runnable to create the access
+   works). Red messages under a field stop it: "Choose a data element", "Choose an
+   ISignal", "Choose an access point", "Choose the runnable to create the access
    point in", "The ECU already sends this signal from a mapped port; a sent signal
-   has one source", "This signal is already mapped to this data element".
-10. Success: toast **SWC connected to bus signal** (for a group: **SWC connected
-    to bus signal group**), its description naming what else
+   has one source", "This ISignal is already mapped to this data element".
+10. Success: toast **SWC port mapped to ISignal** (for a group: **SWC port mapped
+    to ISignalGroup**), its description naming what else
     was made ("root composition created, access point created."). The line is
     drawn and saved by itself. Failure: toast **SWC not connected** with the reason,
     and "Already staged: …" when part of it was saved.
