@@ -46,7 +46,9 @@ export, shared by everyone who can open the model.
    The answer's `status`:
    - `ready`: hand over `downloadPath` (step 5). Say when it was generated
      (`generatedAt`, `generatedBy`). If `modelChangedSince` is true, say the model
-     has changed since and offer a new one (step 4).
+     has changed since and offer a new one (step 4). For validation issues this
+     also counts changed issues (for example after re-validation), not only
+     changed elements.
    - `generating`: a file is being made. Tell the user, and call
      `get_export_link` again after about 30 seconds.
    - `not_generated`: there is no file for this request. For validation issues,
@@ -55,8 +57,11 @@ export, shared by everyone who can open the model.
 4. **Generate.** `generate_export({ modelId, export, filters? })` makes every
    format of the export in one run and replaces the model's current file. It
    answers `generating` (also when someone else's generation is already going;
-   then it joins it). It takes from a few seconds up to about 3 minutes on a
-   large model: call `get_export_link` again after about 30 seconds.
+   then it joins it, and a joined validation-issues run keeps the filters it was
+   started with: if `get_export_link` then answers `not_generated` for the
+   user's filters, call `generate_export` again). It takes from a few seconds
+   up to about 3 minutes on a large model: call `get_export_link` again after
+   about 30 seconds.
    For validation issues, filter values must be exact, or the file would be
    empty. The answer's `matchingIssueCount` says how many issues the file will
    hold; when it is 0, nothing is generated and there is a `warning`: fix the
@@ -112,6 +117,8 @@ downloads folder), and the page button they can use next time.
   user's filtered validation file. Generate only for what the user asked.
 - **A model has one generation of an export at a time.** A second **Generate**
   while one runs joins it; the menu shows **Generating** and who started it.
+  For validation issues the joined run keeps the first one's filters, not the
+  second one's.
 - **Large models take a while,** up to about 3 minutes. Don't wait inside a single
   tool call or script that times out: generate, then check again later.
 - **"The last generation failed. Try again."** can be temporary (the server was
