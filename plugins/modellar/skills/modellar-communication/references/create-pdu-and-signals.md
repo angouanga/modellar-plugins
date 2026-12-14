@@ -23,8 +23,10 @@ The System Description editor (skill `modellar-communication`, task
 4. Summarise (name, length in bytes, PDU type, bus, system, frame, timing in ms)
    and wait for go.
 5. `create_pdu({ modelId, batchId, name, lengthBytes, controllerType, pduType?,
-   systemId?, frameId?, timing? })`. `controllerType` is the bus: `CAN`, `CANFD`,
-   `LIN`, `FlexRay`, `Ethernet` or `MOST`.
+   systemId?, frameId?, timing? })`. `controllerType` is the bus: `Can`, `Lin`,
+   `Flexray`, `Ethernet`, `Ttcan`, `J1939` or `UserDefined`. CAN FD is `Can`.
+   `pduType` is the PDU's ARXML tag in PascalCase (`ISignalIPdu`, the default;
+   `NmPdu`, `SecuredIPdu` …).
 
    `timing` is optional, every time in **milliseconds**. Leave it out for none:
    - `transmissionMode`: `CYCLIC` (sent every period), `EVENT` (sent when the data

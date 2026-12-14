@@ -37,9 +37,10 @@ use skill `modellar-navigation`.
   are in **bits**. A PDU's **timing** (period, offset, repetition period, minimum
   delay) is in **milliseconds** in the dialogs and in `create_pdu`, `get_pdu` and
   `list_pdus`, but in **seconds** in `update_staged_element` (100 ms = `0.1`).
-- **PDU types** are shown in their ARXML spelling (`I-SIGNAL-I-PDU`), in the app
-  and in `list_pdus` / `get_pdu`. `create_pdu` takes only the short form
-  (`ISignalIPdu`, `NmPdu` …): convert before passing one on.
+- **PDU types** are stored as the ARXML tag in PascalCase (`ISignalIPdu`,
+  `NmPdu` …), and `create_pdu` takes only that. The app and `list_pdus` /
+  `get_pdu` show the ARXML spelling (`I-SIGNAL-I-PDU`): convert before passing
+  one on.
 
 ## Ground rules
 

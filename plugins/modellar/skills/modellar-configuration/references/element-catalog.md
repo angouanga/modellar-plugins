@@ -36,28 +36,35 @@ Every required enum value must use the spelling shown here (the schema's).
 ## DataType
 
 - **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
-- **Fields:** **`packagePath`**, **`type`** (`ApplicationPrimitive`,
-  `ApplicationArray`, `ApplicationRecord`, `Implementation`, `ApplicationUnion`,
-  `ApplicationReference`, `ApplicationComposite`; `SwBaseType` for a base type),
-  **`category`** (`Value`, `Array`, `Structure`, `FixedLength`, `Primitive`,
-  `TypeReference`, `DataReference`), `nativeDeclaration` (base types only: the C
-  type, e.g. `unsigned char`), `calibrationAccess` (e.g. `READ-ONLY`),
+- **Fields:** **`packagePath`**, **`type`** (`ApplicationPrimitiveDataType`,
+  `ApplicationArrayDataType`, `ApplicationRecordDataType`,
+  `ImplementationDataType`; `SwBaseType` for a base type), **`category`** (AUTOSAR's
+  CATEGORY in PascalCase: `Value`, `Array`, `Structure`, `FixedLength`,
+  `TypeReference`, `DataReference`, `ValBlk`, `String`, `Boolean`, `ComAxis`,
+  `ResAxis`, `Curve`, `Map`, `Cuboid`, `Cube4`, `Cube5`, `Union`,
+  `FunctionReference`, `Void`; and ModellAR's `Primitive`), `nativeDeclaration`
+  (base types only: the C type, e.g. `unsigned char`), `calibrationAccess`
+  (`ReadOnly`, `ReadWrite` or `NotAccessible`),
   `compuMethodRef`, `dataConstraintRef`, `unitRef` (the qualifiedName of a
   CompuMethod, DataConstraint, Unit below; not for a base type). Left out of an
   update, a reference stays; `null` removes it.
-- **Stored as:** `parentId` → `packagePath`. An imported type stores its ARXML
+- **Stored as:** `parentId` → `packagePath`. `type` and `category` are stored as
+  the values above. A type staged before 2026-12-14 may still hold its ARXML
   spellings (`APPLICATION-PRIMITIVE-DATA-TYPE`, `VALUE`); `search_elements`' update
-  shape already gives them as `ApplicationPrimitive`, `Value`. A category with no
-  enum name (`BOOLEAN`, `STRING` …) comes back in `updateIssues`: such a type can't
-  be updated yet. Saving changes the stored category's spelling to the enum one.
+  shape gives them as the values, and saving writes the values. A kind that is no
+  longer a value (`ApplicationUnion`, `ApplicationReference`,
+  `ApplicationComposite`) comes back in `updateIssues`, and the form opens with
+  Type empty: pick one.
 - **Not a field any more:** `implementationType`. It is ignored when sent; the
   stored value is the kind of type (`SW`, `IMPLEMENTATION`, `APPLICATION`), derived
   from `type`. Nothing is filled in for you: an empty Native Declaration stays empty.
 - **Menu:** **Types** → **Data Types** (base types: **Types** → **Base Types**).
   **Button:** **New Data Type** (**New Base Type**). **Dialog:** **Create New Data
   Type**. **Submit:** **Create Data Type**.
-- **Form fields:** Staging Batch, Short Name, Type (default ApplicationPrimitive),
-  Category (default Value), Package Path, Source File, Native Declaration (shown
+- **Form fields:** Staging Batch, Short Name, Type (default ApplicationPrimitive;
+  the list shows each kind without "DataType": ApplicationPrimitive,
+  ApplicationArray, ApplicationRecord, Implementation, SwBaseType), Category
+  (default Value), Package Path, Source File, Native Declaration (shown
   only when Type is SwBaseType), Calibration Access, Compu Method, Data
   Constraint, Unit (searchable pickers, each with a **×** to clear it),
   Description.
@@ -70,10 +77,10 @@ Every required enum value must use the spelling shown here (the schema's).
 How a type's internal (raw) value converts to its physical value.
 
 - **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
-- **Fields:** **`packagePath`**, `category` (`IDENTICAL`, `LINEAR`,
-  `SCALE_LINEAR`, `TEXTTABLE`, `SCALE_LINEAR_AND_TEXTTABLE`,
-  `SCALE_RATIONAL_AND_TEXTTABLE`, `BITFIELD_TEXTTABLE`, `RAT_FUNC`,
-  `SCALE_RAT_FUNC`, `TAB_NOINTP`; `null` = none), `unitRef`, `displayFormat`
+- **Fields:** **`packagePath`**, `category` (`Identical`, `Linear`,
+  `ScaleLinear`, `Texttable`, `ScaleLinearAndTexttable`,
+  `ScaleRationalAndTexttable`, `BitfieldTexttable`, `RatFunc`, `ScaleRatFunc`,
+  `TabNointp`; `null` = none), `unitRef`, `displayFormat`
   (e.g. `%6.2f`), `internalToPhys` (`{ scales: [...], defaultValue }`),
   `physToInternal` (the reverse, same shape). Call `describe_element_type` for a
   scale's exact fields.
@@ -92,12 +99,12 @@ How a type's internal (raw) value converts to its physical value.
   (with **(none)**), Display Format, Unit, Description, **Internal to Physical
   Scales** (**Add scale**; per scale Lower Limit, Upper Limit, Short Label, and
   Constant or Coefficients: Numerator, Denominator), Default Value.
-- **Defaults:** a new form starts with Category IDENTICAL. Choosing LINEAR makes a
+- **Defaults:** a new form starts with Category Identical. Choosing Linear makes a
   new scale start as Coefficients.
 - **Route today:** MCP and form.
 - **Traps:** a method with scales but no category shows an orange note: AUTOSAR
   allows it, but the RTE generates nothing for those scales, and validation warns.
-  Suggest the category the scales fit (text entries only: TEXTTABLE). The reverse
+  Suggest the category the scales fit (text entries only: Texttable). The reverse
   conversion shows as **Physical to Internal (read-only)**: the form keeps it as
   stored; change it through MCP only. A stored category outside the list opens as
   **(none)** with a warning; the first save is refused, a second one clears it.
@@ -186,8 +193,8 @@ is implemented as. Task: `map-data-types.md`.
   `INTERFACE`; `IMPLICIT_INTER_RUNNABLE_VARIABLE` or
   `EXPLICIT_INTER_RUNNABLE_VARIABLE` for `SWC`), **`parentQname`** (= the parent's
   `qualifiedName`), **`dataTypeRef / dataTypeId`**. Interface scope:
-  `interfaceRef / interfaceId`, `interfaceType` (the interface's elementType without
-  "Interface": `SenderReceiver`, `NvData`). SWC scope: `behaviorRef / behaviorId`.
+  `interfaceRef / interfaceId`, `interfaceType` (the interface's elementType:
+  `SenderReceiverInterface`, `NvDataInterface`). SWC scope: `behaviorRef / behaviorId`.
   Optional: `isQueued` (false), `swImplPolicy`, `swCalibrationAccess`.
 - **Stored as:** no `parentQname` stored: rebuild it from `interfaceRef` or
   `behaviorRef`.
@@ -244,7 +251,7 @@ behaviorId`.
 ## ModeDeclarationGroup
 
 - **Parent:** Top-level. **Qname:** `<pkg>/<shortName>`.
-- **Fields:** **`packagePath`**, `category` (e.g. `ALPHABETIC_ORDER`),
+- **Fields:** **`packagePath`**, `category` (`AlphabeticOrder` or `ExplicitOrder`),
   `onTransitionValue` (number), `initialModeRef` (a ModeDeclaration's
   `qualifiedName`: set it in an update, after its modes exist).
 - **Stored as:** `parentId` → `packagePath`.
@@ -343,7 +350,7 @@ behaviorId`.
   `DataReceivePointByValue`, `DataReceivePointByArgument`, `DataSendPoint`,
   `ParameterAccess`, `ModeAccessPoint`, `ModeSwitchPoint`,
   `SynchronousServerCallPoint`, `AsynchronousServerCallPoint`,
-  `ExternalTriggerPoint`, …), **`runnableQname / runnableId`**, **`behaviorRef`**,
+  `ExternalTriggeringPoint`, …), **`runnableQname / runnableId`**, **`behaviorRef`**,
   **`componentRef`**, `portRef / portId`, `portRefDest` (`R-PORT-PROTOTYPE` for a
   receiver port, `P-PORT-PROTOTYPE` for a provider), `interfaceRef`. Data access:
   `dataElementRef / variableDataPrototypeId`, `dataElementRefDest`
@@ -372,9 +379,9 @@ behaviorId`.
   `dataElementRef / dataElementId` or `operationRef / operationId`, `initValue`,
   `queueLength`, `aliveTimeout`.
 - **Stored as:** `portPrototypeRef` / `portPrototypeId` → `portRef` / `portId`;
-  `variableDataPrototypeId` → `dataElementId`. The stored `comSpecType` may be
-  spelled like `NONQUEUED_RECEIVER` or `CLIENT-COM-SPEC`: convert it to the
-  schema's spelling before an update.
+  `variableDataPrototypeId` → `dataElementId`. A ComSpec staged before 2026-12-14
+  may still store `comSpecType` as `NONQUEUED_RECEIVER` or `CLIENT-COM-SPEC`: send
+  the value (`NonqueuedReceiverComSpec`, `ClientComSpec`) in an update.
 - **Menu:** **Types** → **ComSpecs**. **Button:** **New ComSpec**. **Submit:**
   **Create**.
 - **Route today:** **MCP only for create.** The form picks a batch on its own and

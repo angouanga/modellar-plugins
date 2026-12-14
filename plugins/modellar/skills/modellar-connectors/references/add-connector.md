@@ -21,7 +21,8 @@ URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.
 ## 2. Look up and check
 
 1. **The composition.** `search_elements({ modelId, elementType: "SwComponent", search: "<name>", includeElementData: true })`;
-   its `elementData.type` must be `Composition` (or `RootComposition`). Keep `id`,
+   its `elementData.type` must be `CompositionSwComponentType` (or
+   `RootComposition`). Keep `id`,
    `qualifiedName`, `batchId`, `elementData.sourceFile`. The user named only the
    components? Find their composition from a component's `qualifiedName` (its
    parent path).
