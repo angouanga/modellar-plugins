@@ -81,7 +81,7 @@ the visual route.
    - Do not click the footer's **Create Diagram**. It makes a diagram for an existing component, not a new type.
 
 If that path fails, use the fallback: menubar **Configuration** → **SW Component
-Types** (page "Software Components Types Manager") → **New Software Component** →
+Types** (page "Software Component Types Manager") → **New Software Component** →
 **Atomic Component** or **Composition Component**.
 
 The dialog opens with the title **Create Composition SWC Type** or **Create Atomic SWC Type**.
