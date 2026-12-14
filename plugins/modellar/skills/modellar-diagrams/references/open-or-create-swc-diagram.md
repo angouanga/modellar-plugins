@@ -26,9 +26,10 @@ the SWC's name, tell the user they are already there and stop.
    - Several matches: ask which one, showing each `qualifiedName`.
    - No match: the component doesn't exist. Offer to create it (skill
      `modellar-components`, task `create-swc-type.md`).
-   - `elementData.type` gives the kind: `Composition` or `RootComposition` →
-     composition; `Ecu` → not supported here, tell the user; anything else
-     (Application, Service, SensorActuator, …) → atomic.
+   - `elementData.type` gives the kind: `CompositionSwComponentType` or
+     `RootComposition` → composition; `Ecu` → not supported here, tell the user;
+     anything else (`ApplicationSwComponentType`, `ServiceSwComponentType`,
+     `SensorActuatorSwComponentType`, …) → atomic.
 2. **Find its diagram.** `list_diagrams({ modelId, stagedElementId: "<the component's id>" })`.
 3. **One diagram:** open it by address (skill `modellar-navigation`):
    - composition → `/designer/{modelId}/diagram/composition-sw-component-type/{diagramId}`

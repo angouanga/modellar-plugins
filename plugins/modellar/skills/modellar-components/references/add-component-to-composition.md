@@ -31,8 +31,9 @@ URL: `https://<host>/designer/{modelId}/...`. Take `{modelId}` from it.
 
 1. Call `search_elements({ modelId, elementType: "SwComponent", search: "<name>", includeElementData: true })`
    once for the composition and once for the component type.
-   - The composition's `elementData.type` must be `Composition` (or
-     `RootComposition`). If it's anything else, tell the user.
+   - The composition's `elementData.type` must be
+     `CompositionSwComponentType` (or `RootComposition`). If it's anything else,
+     tell the user.
    - If the component type doesn't exist, offer to create it first (task
      `create-swc-type.md` in this skill).
    - Several matches: ask which one, showing each `qualifiedName`.

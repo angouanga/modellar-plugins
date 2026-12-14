@@ -33,15 +33,16 @@ or to link a set to a behavior or a composition.
    `implementationDataTypeRef`). Call `describe_element_type` for
    `DataTypeMappingSet` before writing.
 3. **Check the rules** before you propose a map:
-   - the source is an application type (`ApplicationPrimitive`, `ApplicationArray`,
-     `ApplicationRecord`), the target an `Implementation` type;
+   - the source is an application type (`ApplicationPrimitiveDataType`,
+     `ApplicationArrayDataType`, `ApplicationRecordDataType`), the target an
+     `ImplementationDataType`;
    - within all the sets one owner uses, an application type maps to **exactly
      one** implementation type;
-   - a mode group's target is a VALUE implementation type (unsigned integer), and
+   - a mode group's target is a `Value` implementation type (unsigned integer), and
      each mode group of the owner's mode switch ports needs **exactly one** mode
      request map;
-   - the categories fit: an application VALUE/primitive to a VALUE (or a type
-     reference to one), an array to an ARRAY, a record to a STRUCTURE.
+   - the categories fit: an application `Value`/primitive to a `Value` (or a
+     `TypeReference` to one), an array to an `Array`, a record to a `Structure`.
 4. **Summary and go.** Show the set, the maps you add or change, and (if any) the
    owner you link it to. Wait for the user's go.
 5. **Write.**

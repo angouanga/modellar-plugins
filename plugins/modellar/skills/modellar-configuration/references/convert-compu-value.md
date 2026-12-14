@@ -13,12 +13,12 @@ first: its `compuMethodRef`, `dataConstraintRef`, `unitRef`). Then apply
 
 - A limit with no interval type is closed; `INF` / `-INF` is unbounded.
 - The first scale whose limits contain the value applies (scales don't overlap,
-  except in BITFIELD_TEXTTABLE). A `constValue` is the result; else
+  except in `BitfieldTexttable`). A `constValue` is the result; else
   `numerator` / `denominator`, coefficients lowest power first
   (`[offset, factor]` / `[1]` → `offset + factor·x`).
 - No scale matches: `defaultValue` if there is one, otherwise the method doesn't
   apply.
-- BITFIELD_TEXTTABLE: every scale where `(value & mask)` lies within its limits
+- `BitfieldTexttable`: every scale where `(value & mask)` lies within its limits
   applies; join their texts with `|`.
 - Back to raw: use `physToInternal` when there is one; else invert a linear scale;
   a text gives its scale's `inverseValue`, else the scale's lower limit. A rational

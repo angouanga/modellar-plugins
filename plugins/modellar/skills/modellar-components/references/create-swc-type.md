@@ -62,9 +62,11 @@ the visual route.
    - `absoluteQualifiedName`: `<Package Path>/<ShortName>`
    - `elementData`: `shortName`, `type`, `packagePath` (no leading slash),
      `sourceFile`, and `description` if the user gave one. `type` takes the
-     schema's spelling: `Application`, `Service`, `NVBlock`, `ComplexDeviceDriver`,
-     `ServiceProxy`, `EcuAbstraction`, `SensorActuator`, `Parameter`,
-     `Composition`, `RootComposition`.
+     schema's spelling, the ARXML tag in PascalCase: `ApplicationSwComponentType`,
+     `ServiceSwComponentType`, `NvBlockSwComponentType`,
+     `ComplexDeviceDriverSwComponentType`, `ServiceProxySwComponentType`,
+     `EcuAbstractionSwComponentType`, `SensorActuatorSwComponentType`,
+     `ParameterSwComponentType`, `CompositionSwComponentType`, `RootComposition`.
    - `idempotencyKey`: e.g. `"swc-<ShortName>-1"`.
 4. **Next.** A new type has no diagram. If the user wants one, or wants to add
    components next, continue with skill `modellar-diagrams`, task
