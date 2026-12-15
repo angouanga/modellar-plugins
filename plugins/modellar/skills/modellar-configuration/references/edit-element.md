@@ -99,8 +99,8 @@ The element's qualified name, and each field old → new.
   `qualifiedName` changed too.
 - **Changing a kind or a reference can break what uses it**: an interface's type
   for its ports and connectors, a data type for its data elements, a direction for
-  connectors. The app doesn't check. Say what uses it (search for elements that
-  reference its `qualifiedName`) before you change it.
+  connectors. The app doesn't check. Say what uses it (`list_referencing_elements`,
+  task `find-what-refers-to-element.md`) before you change it.
 - **An interface's kind** can be changed in the form (**Interface Type**), but its
   operations, data elements or triggers don't follow. Prefer creating a new
   interface.

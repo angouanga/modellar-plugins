@@ -10,6 +10,7 @@ interface, compu method, unit …) and, for some types, its children. Read-only.
   (the qualified name) and `<x>Id`. Look the target up by its name, not by the id.
 - Children: `search_elements` with `qualifiedNamePrefix: "<qualified name>/"`
   (`find-in-tables.md`).
+- What refers to it: `list_referencing_elements` (`find-what-refers-to-element.md`).
 - Never show ids to the user. Name elements by their short name, and give the
   qualified name when two could be confused.
 
@@ -22,7 +23,7 @@ name under the title.
 ### Open it
 
 - **Configuration table:** the row's **⋯** menu (**Actions for <name>**) →
-  **Information**.
+  **Information**, or **Referenced by** to open it at that section.
 - **A form's picker** (data type, compu method, unit, data constraint, interface):
   the **ⓘ** button next to the picked value, named **"Information about <qualified
   name>"**. It opens above the form; closing it returns to the form unchanged.
@@ -48,6 +49,8 @@ name under the title.
     operations, mode groups, parameters or triggers, each with an ⓘ.
   - **SW component type:** **Ports** (direction, interface) and **Internal
     behaviors**, each with an ⓘ.
+- **Referenced by** (collapsed, below the fields): the elements that refer to this
+  one or to its children, loaded when opened. See `find-what-refers-to-element.md`.
 - **Open edit page** (top right) goes to the element's edit page and closes the
   dialog.
 
