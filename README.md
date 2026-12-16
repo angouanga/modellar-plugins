@@ -53,11 +53,14 @@ meant for users: patch for a wording fix, minor for a new task or skill. While t
 version stays the same, installed copies are **not** updated, even when new commits
 are pushed.
 
-The pre-commit hook refuses a plugin change without a bump. Enable it once per clone:
+The pre-commit hook refuses a plugin change without a bump, and a skill whose
+`description` is longer than 1024 characters (claude.ai stores it cut to 1024 and
+only warns, so the trigger phrases at its end are lost; Claude Code reads the whole
+text, so testing there doesn't show it). Enable it once per clone:
 
 ```
 git config core.hooksPath .githooks
 ```
 
-The **Version bump** GitHub workflow checks the same rule on every push and pull
+The **Plugin checks** GitHub workflow checks the same rules on every push and pull
 request, for commits made without the hook.

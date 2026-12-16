@@ -1,5 +1,5 @@
 # Backstop for the pre-commit hook, which runs only in clones that enabled it.
-name: Version bump
+name: Plugin checks
 
 on:
   pull_request:
@@ -23,3 +23,6 @@ jobs:
           # A new branch has no "before" commit to compare with.
           case "$base" in ''|0000000000000000000000000000000000000000) exit 0 ;; esac
           sh scripts/check-version-bump.sh "$base"
+      - name: Skill descriptions fit claude.ai's 1024 characters
+        if: always()
+        run: sh scripts/check-skill-descriptions.sh
