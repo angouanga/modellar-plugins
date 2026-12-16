@@ -17,17 +17,32 @@ them, or to answer "where is this used?". Read-only.
 1. Find the element and its id: `search_elements({ modelId, search: "<name>", limit: 10 })`.
    When several match, ask which one (show their qualified names).
 2. `list_referencing_elements({ modelId, elementId, limit: 50 })`.
-   - `totalCount` is how many refer to it. When `nextOffset` isn't null, call again
-     with `offset: nextOffset` for the next page. Past ~100, summarise by type and
-     ask before reading every page.
+   - `groups` counts every referencer by `pointsAt` and `elementType`, whatever the
+     filter: `pointsAt: "element"` points at the element itself, `"children"` only at
+     one of its children (a data element of the interface, an operation …). On a
+     big element read `groups` first, then ask for one group:
+     `list_referencing_elements({ modelId, elementId, pointsAt: "element", elementType: "PortPrototype" })`.
+   - `totalCount` is how many match the filter. When `nextOffset` isn't null, call
+     again with `offset: nextOffset` for the next page. Past ~100, summarise by type
+     and ask before reading every page.
    - Each item is one referencing element: its `shortName`, `qualifiedName`,
-     `elementType`, the fields it refers through (`fieldNames`) and `targets`, what
-     it points at. A target with `isElement: true` is the element itself; the
-     others are its children (a data element of the interface, an operation …).
-3. Answer grouped by type, by short name, with the field ("through Interface") and,
-   for a child target, which child ("via DataElement_1"). Never show ids.
+     `elementType`, `pointsAt`, the fields it refers through (`fieldNames`) and
+     `targets`, what it points at (`isElement: true` is the element itself).
+   - Two items with the same `qualifiedName` are the same element staged twice (two
+     files or batches): tell them apart by `sourceFile` and `batchName`.
+3. Answer grouped by type, the element's own referencers first, by short name with
+   its owner (the parent in the qualified name: "DataReadAccess_Speed in
+   Runnable_Read"), the field ("through Interface") and, for a child target, which
+   child ("via DataElement_1"). Never show ids.
 
 Nothing is written, so no confirmation is needed.
+
+**The most used elements** ("which data types are used most?", or an element with
+many referencers to look at): `most_referenced_elements({ modelId, elementType?, limit: 20 })`
+ranks the model's elements by `referencedByCount`, most first. It counts what points
+at the element itself; a referencer of a child counts for the child. Then
+`list_referencing_elements` lists who they are. One call reads the whole model
+(about a second on a full import), so page with `offset` rather than raising `limit`.
 
 ## 2. Visual route: the information dialog
 
@@ -43,14 +58,20 @@ Nothing is written, so no confirmation is needed.
 ### Read it
 
 - The heading reads **Referenced by** while collapsed. The count appears once the
-  list has loaded: **Referenced by (12)**.
-- Each row: the referencing element's short name and type, then **through <field>**
-  and, when it points at a child, **via <child name>**. Its **ⓘ** ("Information
-  about <qualified name>") shows that element in the same dialog; **Back to <name>**
-  returns to the list on the same page. Rows can share a short name (an access
-  point in each of several runnables): the ⓘ's name, "Information about <qualified
-  name>", tells them apart.
-- 50 rows a page: **Previous page** / **Next page**, with "1–50 of 4143" beside them.
+  section has loaded: **Referenced by (4143)**.
+- Inside, one collapsible group per type for what points at the element itself,
+  e.g. **Port Prototypes (1)** (a lone group opens by itself). Below them,
+  collapsed, **Through its children (4142)**: what points only at one of its
+  children, again one group per type (**Access Points (2071)**, **Com Specs
+  (2071)**). Each group loads its rows when opened.
+- Each row: the referencing element's short name and **in <owner>** (the parent in
+  its qualified name), then **through <field>** and, when it points at a child,
+  **via <child name>**. When the same qualified name appears twice (the element
+  staged from two files or batches), those rows add **batch <name> · <source
+  file>**. Its **ⓘ** ("Information about <qualified name>") shows that element in
+  the same dialog; **Back to <name>** returns to the same open groups and pages.
+- 50 rows a page per group: **Previous page of <group>** / **Next page of
+  <group>**, with "1–50 of 2071" beside them.
 - Nothing refers to it: "No element refers to this one or to anything inside it."
 
 ## Report
@@ -66,8 +87,8 @@ because of a change, say which of them the change would affect.
   with no link, so they are missing; the dialog says so under the list. After a
   rename, an empty list doesn't prove that no field still holds the old path.
 - **Children count.** A referencer of a data element, an operation or a port of the
-  element is listed too (with **via**). To know who uses the element itself, keep
-  the items whose targets include `isElement: true`.
+  element is listed too, under **Through its children** (`pointsAt: "children"`). To
+  know who uses the element itself, read the other groups (`pointsAt: "element"`).
 - Only elements the user can read are listed, so the count can differ between users.
 - `search_elements` can't do this: it matches names, not the references inside
   other elements.
