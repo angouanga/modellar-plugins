@@ -42,11 +42,14 @@ Nothing is written, so no confirmation is needed.
 
 ### Read it
 
-- The heading shows the count: **Referenced by (12)**.
+- The heading reads **Referenced by** while collapsed. The count appears once the
+  list has loaded: **Referenced by (12)**.
 - Each row: the referencing element's short name and type, then **through <field>**
   and, when it points at a child, **via <child name>**. Its **ⓘ** ("Information
   about <qualified name>") shows that element in the same dialog; **Back to <name>**
-  returns to the list on the same page.
+  returns to the list on the same page. Rows can share a short name (an access
+  point in each of several runnables): the ⓘ's name, "Information about <qualified
+  name>", tells them apart.
 - 50 rows a page: **Previous page** / **Next page**, with "1–50 of 4143" beside them.
 - Nothing refers to it: "No element refers to this one or to anything inside it."
 
