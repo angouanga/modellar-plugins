@@ -86,9 +86,18 @@ as `curl` calls.
 
 ## No shell and no browser
 
-Give the user the address of step 1 on their ModellAR host, with the releases filled
-in if you know them (leave out `xsdSeries` otherwise), and the steps **Browse
-Folder** → select → **Add** → **Import All**.
+The user imports; you read the result.
+
+1. Give the user the address of step 1 on their ModellAR host, with the releases
+   filled in if you know them (leave out `xsdSeries` otherwise), and the steps
+   **Browse Folder** → select → **Add** → **Import All**. Ask them to say when the
+   import has started.
+2. When they say so, `list_staging_batches({ modelId })`: their import is the newest
+   batch, at the top. If it isn't clear which one (it was not created in the last
+   minutes, or there are several), ask the user for the batch's first 8 characters,
+   as the page shows them.
+3. `get_arxml_import({ batchId })`. Still `running`: tell the user, and read it
+   again when they ask. Otherwise task `check-or-restart-import.md`.
 
 ## Report
 

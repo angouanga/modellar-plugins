@@ -16,7 +16,7 @@ the machine that has them:
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | run shell commands on the user's machine (Claude Code, or a desktop app with a shell there) | the **MCP route**: `create_arxml_import`, its upload command, `start_arxml_import`, `get_arxml_import` |
 | drive the user's browser (Claude in Chrome)                                                 | the **visual route**: the page **ARXML Management**                                                    |
-| neither                                                                                     | give the user the link to the import page with the settings filled in                                  |
+| neither                                                                                     | give the user the link to the import page; they import, you read the result                            |
 
 **A cloud workspace is not the user's machine.** The shell of claude.ai and of Claude
 in Chrome runs in Anthropic's cloud, which usually blocks ModellAR, also for a file
