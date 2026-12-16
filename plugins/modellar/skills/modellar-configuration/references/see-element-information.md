@@ -50,7 +50,8 @@ name under the title.
   - **SW component type:** **Ports** (direction, interface) and **Internal
     behaviors**, each with an ⓘ.
 - **Referenced by** (collapsed, below the fields): the elements that refer to this
-  one or to its children, loaded when opened. See `find-what-refers-to-element.md`.
+  one, grouped by type, then those that refer only to its children, loaded when
+  opened. See `find-what-refers-to-element.md`.
 - **Open edit page** (top right) goes to the element's edit page and closes the
   dialog.
 
