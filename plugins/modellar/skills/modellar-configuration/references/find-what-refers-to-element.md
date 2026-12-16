@@ -37,12 +37,16 @@ them, or to answer "where is this used?". Read-only.
 
 Nothing is written, so no confirmation is needed.
 
-**The most used elements** ("which data types are used most?", or an element with
-many referencers to look at): `most_referenced_elements({ modelId, elementType?, limit: 20 })`
-ranks the model's elements by `referencedByCount`, most first. It counts what points
-at the element itself; a referencer of a child counts for the child. Then
-`list_referencing_elements` lists who they are. One call reads the whole model
-(about a second on a full import), so page with `offset` rather than raising `limit`.
+**What nothing uses** (cleanup after an import: "which data types are unused?"):
+`list_unused_elements({ modelId, elementType: "DataType", limit: 50 })` lists the
+elements of that type that nothing outside them refers to, neither the element nor
+anything inside it, by qualified name with `sourceFile`. A delete would break nothing
+for them, but check one with `get_deletion_impact` before suggesting to delete it, and
+say that references held only by name (a PDU's frame mappings) aren't seen. Some
+types are never referenced by design (access points, ComSpecs): asking for those
+lists them all. An element used only by other unused ones shows up once those are
+deleted: after a cleanup, call again. One call checks the whole type (a few seconds
+on a full import).
 
 ## 2. Visual route: the information dialog
 
