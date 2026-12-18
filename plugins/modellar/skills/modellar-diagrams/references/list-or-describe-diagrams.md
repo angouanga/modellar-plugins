@@ -3,18 +3,20 @@
 Answer "which diagrams are there?" and "what is on this diagram?". Both only read:
 nothing is created or changed, so no confirmation is needed.
 
-A model has five kinds of diagram:
+A model has six kinds of diagram:
 
 | Kind        | `diagramType` from `list_diagrams`                                    | Shows                                                        |
 | ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------ |
 | Workspace   | `WORKSPACE`                                                           | other diagrams, one box per diagram; a model's home page     |
 | Composition | `COMPOSITION_SW_COMPONENT_TYPE`, `ROOT_COMPOSITION_SW_COMPONENT_TYPE` | a composition's frame with its components and connectors     |
 | Atomic SWC  | `ATOMIC_SW_COMPONENT_TYPE`                                            | an atomic component with its behaviour, runnables and events |
+| Runnable    | `RUNNABLE_ENTITY`                                                     | one runnable's access points and the ports they use          |
 | ECU         | `ECU_MANAGEMENT`                                                      | an ECU and what it contains                                  |
 | System      | `SYSTEM_MANAGEMENT`                                                   | a system with its ECU prototypes                             |
 
-`list_diagrams` can also return `RUNNABLE_ENTITY` diagrams. They have no page yet
-(`pagePath: null`): list them, but don't offer to open them.
+A runnable diagram's `stagedElementId` is the runnable, and its name is
+`"<component> / <runnable>"`. Opening and creating one: task
+`open-or-create-runnable-diagram.md`.
 
 ## 1. Where am I?
 

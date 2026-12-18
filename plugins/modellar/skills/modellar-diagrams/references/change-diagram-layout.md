@@ -77,6 +77,7 @@ the diagram looks; nothing is deleted, so no further confirmation is needed.
 | "make X bigger / 600 wide"                                | `update_node_layout` with `width`/`height`                                                                             |
 | "hide X", "show X again", "put X on the diagram"          | `set_node_visibility` with `nodes: [X]`, `visible`                                                                     |
 | "show all the components of C", "hide the sensors in C"   | `set_node_visibility` with `frame: C` (and `nameContains`), `visible`                                                  |
+| "show the access points of runnable R" (runnable diagram) | `set_node_visibility` with `frame: R` or `nodes: [AP]`, `visible: true`; their ports show too                          |
 | "show all ports of X", "hide the unconnected ports"       | `set_port_visibility` with `node: X`, `which: "all" \| "connected" \| "unconnected"`, `visible`                        |
 | "show port P of X"                                        | `set_port_visibility` with `node: X`, `ports: [P]`, `visible: true`                                                    |
 | "show the receiver ports of X", "hide the ports on If_X"  | `set_port_visibility` with `node: X`, `filter: { direction \| interface \| nameContains }`, `visible`                  |
