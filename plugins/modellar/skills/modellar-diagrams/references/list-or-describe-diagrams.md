@@ -53,6 +53,13 @@ first if it isn't open (step 2.3).
 3. Report the names grouped by kind. On a composition diagram, also say which
    components are hidden (next step).
 
+   A workspace box shows a summary of its diagram. A **runnable** box shows the
+   runnable's name and component, its access points counted by kind (**data
+   reads**, **data writes**, **server calls**, **mode accesses**, **parameter
+   accesses**, **triggers**; each badge's tooltip lists the exact access types),
+   **Triggered by** with its RTE events (name, and the period of a timing event)
+   and its wait points. Quote these when asked what a runnable does.
+
 **Hidden boxes.** A box can be on a diagram but hidden. The canvas doesn't show it
 and the tree doesn't list it. To see them, open the frame's properties panel
 (`properties-panel.md`) on its list tab, for example **Components**: each card's

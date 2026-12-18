@@ -44,6 +44,11 @@ names. Take the exact name from there.
    **"Diagram added"** appears (`"<name>" added to the workspace.`).
 4. The new box appears in the middle of the current view.
 
+**To put the box at a chosen spot:** right-click an empty spot of the workspace
+canvas instead. A menu **Add here** lists the same kinds, as **Add <kind> Diagram
+here** (e.g. **Add Atomic Diagram here**). Pick one: the same dialog opens, and the
+box lands where you right-clicked. A right-click on a box opens nothing from here.
+
 The box is saved at once: it is still there after a reload. **Moving or resizing
 boxes afterwards is not saved** until someone clicks **Save Diagram** in the dock
 (toast **"Diagram Saved"**). While moves are unsaved, **Save Diagram** carries a small

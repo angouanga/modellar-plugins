@@ -113,6 +113,16 @@ boxes as they were: keep it, so "undo that" is one call with those values.
 raised to the minimum is reported, not refused. Fix it with another call (move
 the node, or make the frame bigger), or tell the user.
 
+**Create a child where you click (visual only).** Some frames have a small
+right-click menu, **Create here**, that makes a new element inside them at the
+click: a runnable frame's **Create access point here**, an internal behavior's
+**Create runnable here** and **Create event here** (atomic diagram), a
+composition's **Create component prototype here**, a system's **Create ECU
+prototype here**. Each opens the element's create form with its parent filled in;
+stop before the form's final submit and wait for go. The frame's **⋮** menu has
+the same items, placed at a free spot. To create without placing, use MCP (skill
+`modellar-configuration`) and then show the element.
+
 ## 5. Show the result
 
 - Diagram open: refresh it (task `refresh-diagram.md`) and look.
