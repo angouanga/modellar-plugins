@@ -1,7 +1,7 @@
 # Add a diagram to a workspace, and open it from there
 
 A workspace diagram is a board of links: each box on it stands for another diagram
-(composition, atomic SWC, ECU, system or another workspace). This task places an
+(composition, atomic SWC, runnable, ECU, system or another workspace). This task places an
 existing diagram on the open workspace, and opens a diagram from its box.
 
 Placing a box changes only this workspace, and the user can remove it again, so it
@@ -32,16 +32,22 @@ names. Take the exact name from there.
 ## 3. Place it
 
 1. In the floating dock on the canvas, click the button for the diagram's kind:
-   **Add Composition Diagram**, **Add Atomic Diagram**, **Add ECU Diagram**,
-   **Add System Diagram** or **Add Workspace Diagram**. If the dock is collapsed,
+   **Add Composition Diagram**, **Add Atomic Diagram**, **Add Runnable Diagram**,
+   **Add ECU Diagram**, **Add System Diagram** or **Add Workspace Diagram**. If the dock is collapsed,
    click **Expand dock** first.
 2. A dialog opens. Its title matches the kind, e.g. **"Add an Atomic Diagram to the
    Workspace"**, and it lists the existing diagrams of that kind. To narrow the list,
-   type in **Search existing diagrams...**.
+   type in **Search existing diagrams...** (for runnables: **Search by component or
+   runnable...**).
 3. Click the row button **"Add <name> to workspace"**. While it works, the row shows a
    spinner and the other rows are disabled. Then the dialog closes and the toast
    **"Diagram added"** appears (`"<name>" added to the workspace.`).
 4. The new box appears in the middle of the current view.
+
+**To put the box at a chosen spot:** right-click an empty spot of the workspace
+canvas instead. A menu **Add here** lists the same kinds, as **Add <kind> Diagram
+here** (e.g. **Add Atomic Diagram here**). Pick one: the same dialog opens, and the
+box lands where you right-clicked. A right-click on a box opens nothing from here.
 
 The box is saved at once: it is still there after a reload. **Moving or resizing
 boxes afterwards is not saved** until someone clicks **Save Diagram** in the dock

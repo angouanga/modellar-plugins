@@ -361,9 +361,13 @@ behaviorId`.
   **Button:** **Add Access Point**. **Dialog:** **Add Access Point**. **Submit:**
   **Create Access Point**.
 - **Form fields:** Software Component, SWC Internal Behavior, Runnable Entity (when
-  not opened from a runnable); Short Name; Port; Access Type (enabled after the
-  port; options depend on the port); then Variable Data Prototype, Operation +
-  Timeout (ms), parameter, trigger or mode group, depending on the interface.
+  not opened from a runnable); Short Name; **Access Type first** (grouped Data,
+  Client/Server, Mode, Parameter, Trigger; fixed when editing); then **Port**
+  (enabled after the type, and lists only the ports whose interface and
+  direction fit it; changing the type drops a port that no longer fits); then
+  Variable Data Prototype, Operation + Timeout (ms), parameter, trigger or mode
+  group, depending on the interface. Local-variable, internal-trigger and
+  async-result access points have no port and can't be created in this form.
 - **Route today:** MCP and the table's dialog. The full create page needs a
   runnable: it shows "Runnable context is required …" when opened from **Go to…**.
   From the runnable's row (**Open Access Points**) the component, behavior and
