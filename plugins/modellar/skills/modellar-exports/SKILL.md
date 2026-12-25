@@ -66,14 +66,18 @@ tools, only in the app:
   for up to 30 days. It has:
   - the header files of every component (`Rte_<component>.h`, `Rte_<component>_Type.h`, `Rte_Type.h`, `Rte.h`);
   - the C code (`Rte.c`, `Rte_Main.h`, a `Rte_Swc_<component>.c` per component), **only when the ECU has an
-    RTE configuration**. Without one, click **Generate configuration** first, then **Generate RTE** again.
+    RTE configuration**. Without one, click **Generate configuration** first, then **Generate RTE** again;
+  - when port elements are mapped to bus signals: `Rte_Cbk.c` with its header (`Rte_Cbk.h`, or `Rte_Com.h`
+    from R24-11), and `Rte_ComNames.h`, the only file with the signals' names in the project's `Com`
+    configuration. If the project uses other names, it keeps its own copy of that one file;
+  - `ecu.json`, a description of the code for programs such as a test bench.
 - **One component's header files:** **Tools** → **C code viewer** → **RTE API**, pick the component, and
   click **Download headers of …**. Built at once, a few seconds for a large one. A composition or a
   parameter component has none.
 - The browser asks where to save the file, which **the user has to do**.
 - **The C code is a first part.** It moves data between components on one ECU and starts timing,
-  initialization and background events. Server calls, events of received data, modes and signals on the
-  bus are not in it yet. A component that calls a left-out function does not link, a component with several
+  initialization and background events. It sends mapped elements to the bus and takes received signals.
+  Server calls, events of received data, modes, signal groups and timeouts of signals are not in it yet. A component that calls a left-out function does not link, a component with several
   instances has no code yet, and an initial value that could not be determined is 0. The page says how many
   components, functions and events are left out and how many values are not the real ones yet; `report.txt`
   names each and what it needs: something in the model, a setting in the configuration, or a later version.
@@ -81,7 +85,7 @@ tools, only in the app:
 - What the model lacks is an `#error` line in the component's header, so that component does not compile
   until the model is complete.
 - The project has to bring its own `Std_Types.h`, `Platform_Types.h`, MemMap headers and, up to R21-11,
-  `Compiler.h`. The C code also needs `Os.h`, which comes from the OS vendor's tool, configured with the
+  `Compiler.h`. With signals it needs `Com.h` from the project's `Com` module. The C code also needs `Os.h`, which comes from the OS vendor's tool, configured with the
   exported `Os.arxml`.
 
 ## Tasks
