@@ -1,13 +1,13 @@
 ---
 name: modellar-exports
-description: Export files from the ModellAR Designer web app - a PDF report or an Excel workbook of a model's analytics (elements, components, ports, interfaces, behavior), and an Excel sheet of its validation issues, all of them or only those matching filters (severity, element type, component, batch, source file, text), an ECU's RTE and OS configuration as ARXML, and the RTE header files (Rte_<component>.h, Rte_Type.h) of an ECU or of one component. Use when the user, on a ModellAR Designer page (URL contains /designer/) or naming a ModellAR model, asks to export, download, save, print or get a file, report, PDF, spreadsheet, Excel or xlsx of analytics, statistics, metrics, validation issues or errors, an ECU's RTE or OS configuration, or the RTE headers a component is compiled against, or asks what they can export.
+description: Export files from the ModellAR Designer web app - a PDF report or an Excel workbook of a model's analytics (elements, components, ports, interfaces, behavior), and an Excel sheet of its validation issues, all of them or only those matching filters (severity, element type, component, batch, source file, text), an ECU's RTE and OS configuration as ARXML, the generated RTE of an ECU (header files and C code), and the RTE header files (Rte_<component>.h, Rte_Type.h) of one component. Use when the user, on a ModellAR Designer page (URL contains /designer/) or naming a ModellAR model, asks to export, download, save, print or get a file, report, PDF, spreadsheet, Excel or xlsx of analytics, statistics, metrics, validation issues or errors, an ECU's RTE or OS configuration, its generated RTE (Rte.c), or the RTE headers a component is compiled against, or asks what they can export.
 ---
 
 # ModellAR: exports
 
 You help the user get a file out of the designer: a PDF report, an Excel
-workbook, an ECU's RTE and OS configuration as ARXML, or RTE header files (see "RTE and OS
-configuration" and "RTE header files" below: they work differently). Reports are **generated in the background** and then downloaded. Each
+workbook, an ECU's RTE and OS configuration as ARXML, or the generated RTE (see "RTE and OS
+configuration" and "The generated RTE" below: they work differently). Reports are **generated in the background** and then downloaded. Each
 model has one current file per export, shared by everyone who can open the
 model, with the date it was generated.
 
@@ -55,24 +55,34 @@ configuration.
 - The values name AUTOSAR's own parameter definitions, so a vendor's tool may need a mapping to import
   them.
 
-## RTE header files
+## The generated RTE
 
-The C headers a software component is compiled against (`Rte_<component>.h`, `Rte_<component>_Type.h`,
-`Rte_Type.h`, `Rte.h`), as a zip with `report.txt`. Not with the Modellar tools, only in the app:
+The C files an ECU's software components run on, as a zip with `report.txt`. Not with the Modellar
+tools, only in the app:
 
-- **Every component of an ECU:** open
-  `/designer/{modelId}/configuration/rte-configuration?ecu={elementId}` and click **Generate headers**.
-  It runs in the background, about a minute for a large ECU, and goes on when the page is left. Then
-  click **Download headers**. The ECU must be promoted; it needs no RTE configuration. The file is the
-  user's own and is kept for up to 30 days.
-- **One component:** **Tools** → **C code viewer** → **RTE API**, pick the component, and click
-  **Download headers of …**. Built at once, a few seconds for a large one. A composition or a parameter
-  component has none.
+- **A whole ECU:** open `/designer/{modelId}/configuration/rte-configuration?ecu={elementId}` and click
+  **Generate RTE**. It runs in the background, about a minute for a large ECU, and goes on when the page
+  is left. Then click **Download RTE**. The ECU must be promoted. The file is the user's own and is kept
+  for up to 30 days. It has:
+  - the header files of every component (`Rte_<component>.h`, `Rte_<component>_Type.h`, `Rte_Type.h`, `Rte.h`);
+  - the C code (`Rte.c`, `Rte_Main.h`, a `Rte_Swc_<component>.c` per component), **only when the ECU has an
+    RTE configuration**. Without one, click **Generate configuration** first, then **Generate RTE** again.
+- **One component's header files:** **Tools** → **C code viewer** → **RTE API**, pick the component, and
+  click **Download headers of …**. Built at once, a few seconds for a large one. A composition or a
+  parameter component has none.
 - The browser asks where to save the file, which **the user has to do**.
+- **The C code is a first part.** It moves data between components on one ECU and starts timing,
+  initialization and background events. Server calls, events of received data, modes and signals on the
+  bus are not in it yet. A component that calls a left-out function does not link, a component with several
+  instances has no code yet, and an initial value that could not be determined is 0. The page says how many
+  components, functions and events are left out and how many values are not the real ones yet; `report.txt`
+  names each and what it needs: something in the model, a setting in the configuration, or a later version.
+  Tell the user.
 - What the model lacks is an `#error` line in the component's header, so that component does not compile
-  until the model is complete. The page says how many components that concerns, `report.txt` what is
-  missing. Tell the user.
-- The headers of the project itself (`Std_Types.h`, the MemMap headers) and `.c` files are not in it.
+  until the model is complete.
+- The project has to bring its own `Std_Types.h`, `Platform_Types.h`, MemMap headers and, up to R21-11,
+  `Compiler.h`. The C code also needs `Os.h`, which comes from the OS vendor's tool, configured with the
+  exported `Os.arxml`.
 
 ## Tasks
 
