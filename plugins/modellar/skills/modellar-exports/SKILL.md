@@ -1,12 +1,13 @@
 ---
 name: modellar-exports
-description: Export files from the ModellAR Designer web app - a PDF report or an Excel workbook of a model's analytics (elements, components, ports, interfaces, behavior), and an Excel sheet of its validation issues, all of them or only those matching filters (severity, element type, component, batch, source file, text). Use when the user, on a ModellAR Designer page (URL contains /designer/) or naming a ModellAR model, asks to export, download, save, print or get a file, report, PDF, spreadsheet, Excel or xlsx of analytics, statistics, metrics or validation issues or errors, or asks what they can export.
+description: Export files from the ModellAR Designer web app - a PDF report or an Excel workbook of a model's analytics (elements, components, ports, interfaces, behavior), and an Excel sheet of its validation issues, all of them or only those matching filters (severity, element type, component, batch, source file, text), and an ECU's RTE and OS configuration as ARXML. Use when the user, on a ModellAR Designer page (URL contains /designer/) or naming a ModellAR model, asks to export, download, save, print or get a file, report, PDF, spreadsheet, Excel or xlsx of analytics, statistics, metrics, validation issues or errors, or an ECU's RTE or OS configuration, or asks what they can export.
 ---
 
 # ModellAR: exports
 
-You help the user get a file out of the designer: a PDF report or an Excel
-workbook. Files are **generated in the background** and then downloaded. Each
+You help the user get a file out of the designer: a PDF report, an Excel
+workbook, or an ECU's RTE and OS configuration as ARXML (see "RTE and OS
+configuration" below: it works differently). Reports are **generated in the background** and then downloaded. Each
 model has one current file per export, shared by everyone who can open the
 model, with the date it was generated.
 
@@ -38,6 +39,21 @@ a page, use skill `modellar-navigation`.
 - **No Modellar tools?** Ask the user to connect the Modellar connector in Claude's
   connector settings, using an API key from their ModellAR **Profile** page
   (**API keys** → **New key**). Until then, use the visual route.
+
+## RTE and OS configuration
+
+Only on its page, not with the Modellar tools. Open
+`/designer/{modelId}/configuration/rte-configuration?ecu={elementId}` (skill
+`modellar-navigation`) and click **Export ARXML**. The button is there once the ECU has a
+configuration.
+
+- The file is built at once: a zip with `Rte.arxml`, `Os.arxml` and `report.txt`. The browser
+  asks where to save it, which **the user has to do**.
+- Unless it was just found valid, the page checks the configuration first. If it is not valid, it
+  says how many errors there are and offers **Export anyway**. Mandatory values that are missing are
+  left out of the files. Tell the user, and let them decide.
+- The values name AUTOSAR's own parameter definitions, so a vendor's tool may need a mapping to import
+  them.
 
 ## Tasks
 
