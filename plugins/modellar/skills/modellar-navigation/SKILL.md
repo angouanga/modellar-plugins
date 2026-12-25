@@ -111,6 +111,11 @@ List only (no create or edit page; `connections`, `ecu-ports` and `ecu-prototype
 create and edit in dialogs on the list): `base-types`, `connections`, `ecu-ports`,
 `ecu-prototypes`, `mappings`, `system-description`.
 
+`/designer/{modelId}/configuration/rte-configuration?ecu={elementId}`: one ECU's OS
+tasks, event mapping, OS settings and report (Configuration menu > ECU > RTE
+Configuration). `{elementId}` is the `EcuInstanceType`'s `id`; without `ecu` the user
+picks the ECU on the page. The Modellar MCP tools can't read or change what it shows.
+
 Other model pages: `/designer/{modelId}/arxml`, `/designer/{modelId}/validation`,
 `/designer/{modelId}/analytics`.
 
